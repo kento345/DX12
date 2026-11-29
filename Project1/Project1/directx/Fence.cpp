@@ -2,13 +2,6 @@
 
 #include<cassert>
 
-Fence::~Fence()
-{
-	if (fence_) {
-		fence_->Release();
-		fence_ = nullptr;
-	}
-}
 
 bool Fence::create(const Device & device) noexcept
 {
@@ -44,7 +37,6 @@ ID3D12Fence* Fence::get() const noexcept
 {
 	if (!fence_) {
 		assert(false && "フェンスが未作成");
-		return nullptr;
 	}
-	return fence_;
+	return fence_.Get();
 }

@@ -10,7 +10,7 @@ class Render_Target final
 public:
 	Render_Target() = default;
 	
-	~Render_Target();
+	~Render_Target() = default;
 
 public:
 	[[nodiscard]] bool createBackBuffer(const Device& device, const Swap_Chain& swapChain, const Descriptor_Heap& heap)noexcept;
@@ -20,6 +20,6 @@ public:
 	[[nodiscard]] ID3D12Resource* get(uint32_t index)const noexcept;
 
 private:
-	std::vector<ID3D12Resource*> renderTargets_{};
+	std::vector<Microsoft::WRL::ComPtr<ID3D12Resource>> renderTargets_{};
 };
 

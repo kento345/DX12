@@ -1,13 +1,6 @@
 #include "Command_Queue.h"
 #include<cassert>
 
-Command_Queue::~Command_Queue()
-{
-	if (commandQueue_) {
-		commandQueue_->Release();
-		commandQueue_ = nullptr;
-	}
-}
 
 bool Command_Queue::create(const Device& device) noexcept
 {
@@ -30,7 +23,6 @@ ID3D12CommandQueue* Command_Queue::get() const noexcept
 {
 	if (!commandQueue_) {
 		assert(false && "コマンドキューが未作成");
-		return nullptr;
 	}
-	return commandQueue_;
+	return commandQueue_.Get();
 }

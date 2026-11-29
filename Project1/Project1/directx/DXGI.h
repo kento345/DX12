@@ -1,13 +1,14 @@
 ﻿#pragma once
 #include<d3d12.h>
 #include<dxgi1_4.h>
+#include<wrl/client.h>
 
 class DXGI final
 {
 public:
 	DXGI() = default;
 	
-	~DXGI();
+	~DXGI() = default;
 
 
 public:
@@ -19,7 +20,7 @@ public:
 	[[nodiscard]] IDXGIAdapter1* GetAdapter()const noexcept;
 
 private:
-	IDXGIFactory4* factory_{};
-	IDXGIAdapter1* adapter_{};
+	Microsoft::WRL::ComPtr<IDXGIFactory4> factory_{};
+	Microsoft::WRL::ComPtr<IDXGIAdapter1> adapter_{};
 };
 

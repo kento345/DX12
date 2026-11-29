@@ -8,7 +8,7 @@ class Command_List final
 public:
 	Command_List() = default;
 	
-	~Command_List();
+	~Command_List() = default;
 
 public:
 
@@ -19,6 +19,6 @@ public:
 	[[nodiscard]] ID3D12GraphicsCommandList* get()const noexcept;
 
 private:
-	ID3D12GraphicsCommandList* commandList_{};
+	Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList> commandList_{};
 };
 

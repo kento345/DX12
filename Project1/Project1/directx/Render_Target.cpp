@@ -2,16 +2,6 @@
 
 #include<cassert>
 
-Render_Target::~Render_Target()
-{
-	for (auto& rt : renderTargets_) {
-		if (rt) {
-			rt->Release();
-			rt = nullptr;
-		}
-	}
-	renderTargets_.clear();
-}
 
 bool Render_Target::createBackBuffer(const Device & device, const Swap_Chain & swapChain, const Descriptor_Heap & heap) noexcept
 {
@@ -31,7 +21,7 @@ bool Render_Target::createBackBuffer(const Device & device, const Swap_Chain & s
 			return false;
 		}
 
-		device.get()->CreateRenderTargetView(renderTargets_[i], nullptr, handle);
+		device.get()->CreateRenderTargetView(renderTargets_[i].Get(), nullptr, handle);
 		handle.ptr += device.get()->GetDescriptorHandleIncrementSize(heapType);
 	}
 
@@ -58,5 +48,5 @@ ID3D12Resource* Render_Target::get(uint32_t index) const noexcept
 		assert(false && "不正なレンダーターゲット");
 		return nullptr;
 	}
-	return renderTargets_[index];
+	return renderTargets_[index].Get();
 }

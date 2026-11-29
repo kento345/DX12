@@ -1,13 +1,6 @@
 #include "Command_Allocator.h"
 #include<cassert>
 
-Command_Allocator::~Command_Allocator()
-{
-    if (commandAllocator_) {
-        commandAllocator_->Release();
-        commandAllocator_ = nullptr;
-    }
-}
 
 bool Command_Allocator::create(const Device& device, const D3D12_COMMAND_LIST_TYPE type) noexcept
 {
@@ -35,10 +28,9 @@ ID3D12CommandAllocator* Command_Allocator::get() const noexcept
 {
     if (!commandAllocator_) {
         assert(false && "コマンドアロケータが未作成");
-        return nullptr;
     }
 
-    return commandAllocator_;
+    return commandAllocator_.Get();
 }
 
 D3D12_COMMAND_LIST_TYPE Command_Allocator::getType() const noexcept

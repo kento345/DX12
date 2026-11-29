@@ -1,13 +1,7 @@
 #include "Swap_Chain.h"
 #include<cassert>
 
-Swap_Chain::~Swap_Chain()
-{
-	if (swapChain_) {
-		swapChain_->Release();
-		swapChain_ = nullptr;
-	}
-}
+
 
 bool Swap_Chain::create(const DXGI& dxgi, const Window& window, const Command_Queue& commandQueue) noexcept
 {
@@ -49,9 +43,8 @@ IDXGISwapChain3* Swap_Chain::get() const noexcept
 {
 	if (!swapChain_) {
 		assert(false && "スワップチェインが未作成");
-		return nullptr;
 	}
-	return swapChain_;
+	return swapChain_.Get();
 }
 
 const DXGI_SWAP_CHAIN_DESC1& Swap_Chain::getDesc() const noexcept

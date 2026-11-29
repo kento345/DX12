@@ -2,14 +2,15 @@
 
 #include"DXGI.h"
 #include"Command_Queue.h"
-#include"Window.h"
+#include"../window/Window.h"
+#include<wrl/client.h>
 
 class Swap_Chain final
 {
 public:
 	Swap_Chain() = default;
 	
-	~Swap_Chain();
+	~Swap_Chain() = default;
 
 public:
 
@@ -20,7 +21,7 @@ public:
 	[[nodiscard]] const DXGI_SWAP_CHAIN_DESC1& getDesc()const noexcept;
 
 private:
-	IDXGISwapChain3* swapChain_{};
+	Microsoft::WRL::ComPtr<IDXGISwapChain3> swapChain_{};
 	DXGI_SWAP_CHAIN_DESC1 swapChainDesc_{};
 };
 

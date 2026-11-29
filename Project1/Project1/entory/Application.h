@@ -1,16 +1,16 @@
 #pragma once
 #include<string_view>
 
-#include"Window.h"
-#include"Device.h"
-#include"DXGI.h"
-#include"Command_Allocator.h"
-#include"Command_Queue.h"
-#include"Command_List.h"
-#include"Descriptor_Heap.h"
-#include"Fence.h"
-#include"Swap_Chain.h"
-#include"Render_Target.h"
+#include"../window/Window.h"
+#include"../directx/Device.h"
+#include"../directx/DXGI.h"
+#include"../directx/Command_Allocator.h"
+#include"../directx/Command_Queue.h"
+#include"../directx/Command_List.h"
+#include"../directx/Descriptor_Heap.h"
+#include"../directx/Fence.h"
+#include"../directx/Swap_Chain.h"
+#include"../directx/Render_Target.h"
 
 namespace {
 	constexpr std::string_view APP_NAME = "MyApp";

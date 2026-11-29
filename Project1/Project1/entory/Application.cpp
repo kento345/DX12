@@ -73,7 +73,6 @@ void Application::loop() noexcept
 			fenceInstance_.wait(frameFenceValue_[backBufferIndex]);
 		}
 
-
 		commandAllocatorInstance_[backBufferIndex].reset();
 		commandListInstance_.reset(commandAllocatorInstance_[backBufferIndex]);
 
