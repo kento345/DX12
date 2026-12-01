@@ -1,14 +1,6 @@
 #include "Descriptor_Heap.h"
 #include<cassert>
 
-Descriptor_Heap::~Descriptor_Heap()
-{
-    if (descriptorHeap_) {
-        descriptorHeap_->Release();
-        descriptorHeap_ = nullptr;
-    }
-}
-
 bool Descriptor_Heap::create(const Device& device, D3D12_DESCRIPTOR_HEAP_TYPE type, UINT numDescriptors, bool shaderVisible) noexcept
 {
     D3D12_DESCRIPTOR_HEAP_DESC heapDesc{};
@@ -31,9 +23,8 @@ ID3D12DescriptorHeap* Descriptor_Heap::get() const noexcept
 {
     if (!descriptorHeap_) {
         assert(false && "ディスクリプタヒープが未作成");
-        return nullptr;
     }
-    return descriptorHeap_;
+    return descriptorHeap_.Get();
 }
 
 D3D12_DESCRIPTOR_HEAP_TYPE Descriptor_Heap::getType() const noexcept

@@ -3,18 +3,6 @@
 
 #pragma comment(lib,"dxgi.lib")
 
-DXGI::~DXGI()
-{
-	if (factory_) {
-		factory_->Release();
-		factory_ = nullptr;
-	}
-	if (adapter_) {
-		adapter_->Release();
-		adapter_ = nullptr;
-	}
-}
-
 bool DXGI::setDisplayAdapter() noexcept
 {
 #if _DEBUG
@@ -76,10 +64,9 @@ IDXGIFactory4* DXGI::GetFactory() const noexcept
 	if (!factory_)
 	{
 		assert(false && "DXGIファクトリが未作成です");
-		return nullptr;
 	}
 	//DXGIファクトリを返す
-	return factory_;
+	return factory_.Get();
 }
 
 IDXGIAdapter1* DXGI::GetAdapter() const noexcept
@@ -87,9 +74,8 @@ IDXGIAdapter1* DXGI::GetAdapter() const noexcept
 	if (!adapter_)
 	{
 		assert(false && "ディスプレイアダプターが未作成です");
-		return nullptr;
 	}
-	return adapter_;
+	return adapter_.Get();
 }
 
 

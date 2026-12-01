@@ -13,78 +13,125 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="entory">
+      <UniqueIdentifier>{0f13dc23-c86f-45df-ac27-503208e42c46}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="window">
+      <UniqueIdentifier>{168362f3-058e-4693-b8d0-3439aca0c014}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="directx">
+      <UniqueIdentifier>{b9786849-499e-4f5e-aa52-03e000b6f42a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="asset">
+      <UniqueIdentifier>{d4e1377a-c0f5-4096-b0b3-3a9acdbb1888}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="draw_resource">
+      <UniqueIdentifier>{457f06d0-48b8-40ba-a825-eb54e17f5a82}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Window.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="window\Window.h">
+      <Filter>window</Filter>
     </ClInclude>
-    <ClInclude Include="DXGI.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="directx\Device.h">
+      <Filter>directx</Filter>
     </ClInclude>
-    <ClInclude Include="Device.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="directx\DXGI.h">
+      <Filter>directx</Filter>
     </ClInclude>
-    <ClInclude Include="Application.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="directx\Fence.h">
+      <Filter>directx</Filter>
     </ClInclude>
-    <ClInclude Include="Command_Allocator.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="directx\Render_Target.h">
+      <Filter>directx</Filter>
     </ClInclude>
-    <ClInclude Include="Command_Queue.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="directx\Swap_Chain.h">
+      <Filter>directx</Filter>
     </ClInclude>
-    <ClInclude Include="Command_List.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="directx\Command_Allocator.h">
+      <Filter>directx</Filter>
     </ClInclude>
-    <ClInclude Include="Descriptor_Heap.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="directx\Command_List.h">
+      <Filter>directx</Filter>
     </ClInclude>
-    <ClInclude Include="Fence.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="directx\Command_Queue.h">
+      <Filter>directx</Filter>
     </ClInclude>
-    <ClInclude Include="Render_Target.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="directx\Descriptor_Heap.h">
+      <Filter>directx</Filter>
     </ClInclude>
-    <ClInclude Include="Swap_Chain.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="directx\Pipline_State_Object.h">
+      <Filter>directx</Filter>
+    </ClInclude>
+    <ClInclude Include="directx\Root_Signature.h">
+      <Filter>directx</Filter>
+    </ClInclude>
+    <ClInclude Include="directx\Shader.h">
+      <Filter>directx</Filter>
+    </ClInclude>
+    <ClInclude Include="draw_resource\TemplatePolygon.h">
+      <Filter>draw_resource</Filter>
+    </ClInclude>
+    <ClInclude Include="draw_resource\Triangle_Polygon.h">
+      <Filter>draw_resource</Filter>
+    </ClInclude>
+    <ClInclude Include="entory\Application.h">
+      <Filter>entory</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Window.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="window\Window.cpp">
+      <Filter>window</Filter>
     </ClCompile>
-    <ClCompile Include="entory.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="directx\Device.cpp">
+      <Filter>directx</Filter>
     </ClCompile>
-    <ClCompile Include="DXGI.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="directx\DXGI.cpp">
+      <Filter>directx</Filter>
     </ClCompile>
-    <ClCompile Include="Device.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="directx\Fence.cpp">
+      <Filter>directx</Filter>
     </ClCompile>
-    <ClCompile Include="Application.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="directx\Render_Target.cpp">
+      <Filter>directx</Filter>
     </ClCompile>
-    <ClCompile Include="Command_Allocator.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="directx\Swap_Chain.cpp">
+      <Filter>directx</Filter>
     </ClCompile>
-    <ClCompile Include="Command_Queue.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="directx\Command_Allocator.cpp">
+      <Filter>directx</Filter>
     </ClCompile>
-    <ClCompile Include="Command_List.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="directx\Command_List.cpp">
+      <Filter>directx</Filter>
     </ClCompile>
-    <ClCompile Include="Descriptor_Heap.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="directx\Command_Queue.cpp">
+      <Filter>directx</Filter>
     </ClCompile>
-    <ClCompile Include="Fence.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="directx\Descriptor_Heap.cpp">
+      <Filter>directx</Filter>
     </ClCompile>
-    <ClCompile Include="Render_Target.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="directx\Pipline_State_Object.cpp">
+      <Filter>directx</Filter>
     </ClCompile>
-    <ClCompile Include="Swap_Chain.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="directx\Root_Signature.cpp">
+      <Filter>directx</Filter>
     </ClCompile>
+    <ClCompile Include="directx\Shader.cpp">
+      <Filter>directx</Filter>
+    </ClCompile>
+    <ClCompile Include="draw_resource\Triangle_Polygon.cpp">
+      <Filter>draw_resource</Filter>
+    </ClCompile>
+    <ClCompile Include="entory\Application.cpp">
+      <Filter>entory</Filter>
+    </ClCompile>
+    <ClCompile Include="entory\entory.cpp">
+      <Filter>entory</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="asset\shader.hlsl">
+      <Filter>asset</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>

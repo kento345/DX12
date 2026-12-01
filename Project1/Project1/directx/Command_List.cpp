@@ -1,13 +1,6 @@
 #include "Command_List.h"
 #include<cassert>
 
-Command_List::~Command_List()
-{
-    if (commandList_) {
-        commandList_->Release();
-        commandList_ = nullptr;
-    }
-}
 
 bool Command_List::create(const Device& device, const Command_Allocator& commandAllocator) noexcept
 {
@@ -35,7 +28,6 @@ ID3D12GraphicsCommandList* Command_List::get() const noexcept
 {
     if (!commandList_) {
         assert(false && "コマンドリストが未作成");
-        return nullptr;
     }
-    return commandList_;
+    return commandList_.Get();
 }

@@ -7,7 +7,7 @@ class Fence final
 public:
 	Fence() = default;
 	
-	~Fence();
+	~Fence() = default;
 
 public:
 
@@ -18,7 +18,7 @@ public:
 	[[nodiscard]] ID3D12Fence* get()const noexcept;
 
 private:
-	ID3D12Fence* fence_{};
+	Microsoft::WRL::ComPtr<ID3D12Fence> fence_{};
 	HANDLE waitGpuEvent_{};
 };
 

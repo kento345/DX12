@@ -6,7 +6,7 @@ class Descriptor_Heap final
 public:
 	Descriptor_Heap() = default;
 	
-	~Descriptor_Heap();
+	~Descriptor_Heap() = default;
 
 public:
 	[[nodiscard]] bool create(const Device& device, D3D12_DESCRIPTOR_HEAP_TYPE type, UINT numDescriptors, bool shaderVisible = false)noexcept;
@@ -16,7 +16,7 @@ public:
 	[[nodiscard]] D3D12_DESCRIPTOR_HEAP_TYPE getType()const noexcept;
 
 private:
-	ID3D12DescriptorHeap* descriptorHeap_{};
+	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> descriptorHeap_{};
 	D3D12_DESCRIPTOR_HEAP_TYPE type_{};
 };
 

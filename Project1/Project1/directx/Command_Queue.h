@@ -7,7 +7,7 @@ class Command_Queue final
 public:
 	Command_Queue() = default;
 	
-	~Command_Queue();
+	~Command_Queue() = default;
 
 public:
 
@@ -16,6 +16,6 @@ public:
 	[[nodiscard]] ID3D12CommandQueue* get()const noexcept;
 
 private:
-	ID3D12CommandQueue* commandQueue_{};
+	Microsoft::WRL::ComPtr<ID3D12CommandQueue> commandQueue_{};
 };
 

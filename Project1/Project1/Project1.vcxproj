@@ -18,6 +18,47 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="directx\Command_Allocator.h" />
+    <ClInclude Include="directx\Command_List.h" />
+    <ClInclude Include="directx\Command_Queue.h" />
+    <ClInclude Include="directx\Descriptor_Heap.h" />
+    <ClInclude Include="directx\Device.h" />
+    <ClInclude Include="directx\DXGI.h" />
+    <ClInclude Include="directx\Fence.h" />
+    <ClInclude Include="directx\Pipline_State_Object.h" />
+    <ClInclude Include="directx\Render_Target.h" />
+    <ClInclude Include="directx\Root_Signature.h" />
+    <ClInclude Include="directx\Shader.h" />
+    <ClInclude Include="directx\Swap_Chain.h" />
+    <ClInclude Include="draw_resource\TemplatePolygon.h" />
+    <ClInclude Include="draw_resource\Triangle_Polygon.h" />
+    <ClInclude Include="entory\Application.h" />
+    <ClInclude Include="window\Window.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="directx\Command_Allocator.cpp" />
+    <ClCompile Include="directx\Command_List.cpp" />
+    <ClCompile Include="directx\Command_Queue.cpp" />
+    <ClCompile Include="directx\Descriptor_Heap.cpp" />
+    <ClCompile Include="directx\Device.cpp" />
+    <ClCompile Include="directx\DXGI.cpp" />
+    <ClCompile Include="directx\Fence.cpp" />
+    <ClCompile Include="directx\Pipline_State_Object.cpp" />
+    <ClCompile Include="directx\Render_Target.cpp" />
+    <ClCompile Include="directx\Root_Signature.cpp" />
+    <ClCompile Include="directx\Shader.cpp" />
+    <ClCompile Include="directx\Swap_Chain.cpp" />
+    <ClCompile Include="draw_resource\Triangle_Polygon.cpp" />
+    <ClCompile Include="entory\Application.cpp" />
+    <ClCompile Include="entory\entory.cpp" />
+    <ClCompile Include="window\Window.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="asset\shader.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </FxCompile>
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
@@ -139,33 +180,6 @@
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
   </ItemDefinitionGroup>
-  <ItemGroup>
-    <ClInclude Include="Application.h" />
-    <ClInclude Include="Command_Allocator.h" />
-    <ClInclude Include="Command_List.h" />
-    <ClInclude Include="Command_Queue.h" />
-    <ClInclude Include="Descriptor_Heap.h" />
-    <ClInclude Include="Device.h" />
-    <ClInclude Include="DXGI.h" />
-    <ClInclude Include="Fence.h" />
-    <ClInclude Include="Render_Target.h" />
-    <ClInclude Include="Swap_Chain.h" />
-    <ClInclude Include="Window.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="Application.cpp" />
-    <ClCompile Include="Command_Allocator.cpp" />
-    <ClCompile Include="Command_List.cpp" />
-    <ClCompile Include="Command_Queue.cpp" />
-    <ClCompile Include="Descriptor_Heap.cpp" />
-    <ClCompile Include="Device.cpp" />
-    <ClCompile Include="DXGI.cpp" />
-    <ClCompile Include="entory.cpp" />
-    <ClCompile Include="Fence.cpp" />
-    <ClCompile Include="Render_Target.cpp" />
-    <ClCompile Include="Swap_Chain.cpp" />
-    <ClCompile Include="Window.cpp" />
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

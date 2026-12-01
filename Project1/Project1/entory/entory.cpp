@@ -5,15 +5,12 @@
 
 #include"Application.h"
 
-
-
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow) {
-
     // アプリケーションクラスのインスタンスを生成
     Application app;
 
     if (!app.initialize(hInstance)) {
-        assert(false && "ウィンドウの初期化に失敗しました");
+        assert(false && "アプリケーションの初期化に失敗しました");
     }
 
     // アプリケーションループを開始
@@ -21,3 +18,4 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
     return 0;
 }
+
