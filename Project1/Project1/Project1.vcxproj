@@ -31,6 +31,8 @@
     <ClInclude Include="directx\Root_Signature.h" />
     <ClInclude Include="directx\Shader.h" />
     <ClInclude Include="directx\Swap_Chain.h" />
+    <ClInclude Include="draw_resource\TemplatePolygon.h" />
+    <ClInclude Include="draw_resource\Triangle_Polygon.h" />
     <ClInclude Include="entory\Application.h" />
     <ClInclude Include="window\Window.h" />
   </ItemGroup>
@@ -47,9 +49,15 @@
     <ClCompile Include="directx\Root_Signature.cpp" />
     <ClCompile Include="directx\Shader.cpp" />
     <ClCompile Include="directx\Swap_Chain.cpp" />
+    <ClCompile Include="draw_resource\Triangle_Polygon.cpp" />
     <ClCompile Include="entory\Application.cpp" />
     <ClCompile Include="entory\entory.cpp" />
     <ClCompile Include="window\Window.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="asset\shader.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </FxCompile>
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>

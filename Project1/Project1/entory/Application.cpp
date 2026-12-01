@@ -3,7 +3,7 @@
 
 bool Application::initialize(HINSTANCE instance) noexcept
 {
-	if (S_OK != windoInstance_.create(instance, APP_NAME, 1280, 720)) {
+	if (S_OK != windowInstance_.create(instance, APP_NAME, 1280, 720)) {
 		assert(false && "Windowの作成に失敗");
 		return false;
 	}
@@ -19,7 +19,7 @@ bool Application::initialize(HINSTANCE instance) noexcept
 		assert(false && "CommandQueueの作成に失敗");
 		return false;
 	}
-	if (!swapChainInstance_.create(dxgiInstance_, windoInstance_, commandQueueInstance_)) {
+	if (!swapChainInstance_.create(dxgiInstance_, windowInstance_, commandQueueInstance_)) {
 		assert(false && "SwapChainの作成に失敗");
 		return false;
 	}
@@ -48,6 +48,23 @@ bool Application::initialize(HINSTANCE instance) noexcept
 		return false;
 	}
 
+	if (!trianglePolygonInstance_.create(deviceInstance_)) {
+		assert(false && "TrianglePolygonの作成に失敗");
+		return false;
+	}
+	if (!rootSignatureInstance_.create(deviceInstance_)) {
+		assert(false && "Root_Signatureの作成に失敗");
+		return false;
+	}
+	if (!shaderInstance_.create(deviceInstance_)) {
+		assert(false && "Shaderの作成に失敗");
+		return false;
+	}
+	if (!piplineStateObjectInstance_.create(deviceInstance_,shaderInstance_, rootSignatureInstance_)) {
+		assert(false && "Pipline_State_Objectの作成に失敗");
+		return false;
+	}
+
 	return true;
 }
 
@@ -65,7 +82,7 @@ D3D12_RESOURCE_BARRIER resourceBarrier(ID3D12Resource* resource, D3D12_RESOURCE_
 
 void Application::loop() noexcept
 {
-	while (windoInstance_.massageloop())
+	while (windowInstance_.massageloop())
 	{
 		const auto backBufferIndex = swapChainInstance_.get()->GetCurrentBackBufferIndex();
 		
@@ -84,8 +101,30 @@ void Application::loop() noexcept
 
 		commandListInstance_.get()->OMSetRenderTargets(1, handles, false, nullptr);
 
-		const float clearColor[] = { 1.0f,0.0f,0.0f,1.0f };
+		const float clearColor[] = { 0.2f,0.2f,0.2f,1.0f };
 		commandListInstance_.get()->ClearRenderTargetView(handles[0], clearColor, 0, nullptr);
+
+		commandListInstance_.get()->SetPipelineState(piplineStateObjectInstance_.get());
+		commandListInstance_.get()->SetGraphicsRootSignature(rootSignatureInstance_.get());
+
+		const auto [w, h] = windowInstance_.Size();
+		D3D12_VIEWPORT viewport{};
+		viewport.TopLeftX = 0.0f;
+		viewport.TopLeftY = 0.0f;
+		viewport.Width = static_cast<float>(w);
+		viewport.Height = static_cast<float>(h);
+		viewport.MinDepth = 0.0f;
+		viewport.MaxDepth = 1.0f;
+		commandListInstance_.get()->RSSetViewports(1, &viewport);
+
+		D3D12_RECT scissorRect{};
+		scissorRect.left = 0;
+		scissorRect.top = 0;
+		scissorRect.right = w;
+		scissorRect.bottom = h;
+		commandListInstance_.get()->RSSetScissorRects(1, &scissorRect);
+
+		trianglePolygonInstance_.draw(commandListInstance_);
 
 		auto rtToP = resourceBarrier(renderTargetInstance_.get(backBufferIndex), D3D12_RESOURCE_STATE_RENDER_TARGET, D3D12_RESOURCE_STATE_PRESENT);
 		commandListInstance_.get()->ResourceBarrier(1, &rtToP);

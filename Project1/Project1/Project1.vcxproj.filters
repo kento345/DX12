@@ -22,11 +22,14 @@
     <Filter Include="directx">
       <UniqueIdentifier>{b9786849-499e-4f5e-aa52-03e000b6f42a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="asset">
+      <UniqueIdentifier>{d4e1377a-c0f5-4096-b0b3-3a9acdbb1888}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="draw_resource">
+      <UniqueIdentifier>{457f06d0-48b8-40ba-a825-eb54e17f5a82}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="entory\Application.h">
-      <Filter>entory</Filter>
-    </ClInclude>
     <ClInclude Include="window\Window.h">
       <Filter>window</Filter>
     </ClInclude>
@@ -66,14 +69,17 @@
     <ClInclude Include="directx\Shader.h">
       <Filter>directx</Filter>
     </ClInclude>
+    <ClInclude Include="draw_resource\TemplatePolygon.h">
+      <Filter>draw_resource</Filter>
+    </ClInclude>
+    <ClInclude Include="draw_resource\Triangle_Polygon.h">
+      <Filter>draw_resource</Filter>
+    </ClInclude>
+    <ClInclude Include="entory\Application.h">
+      <Filter>entory</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="entory\entory.cpp">
-      <Filter>entory</Filter>
-    </ClCompile>
-    <ClCompile Include="entory\Application.cpp">
-      <Filter>entory</Filter>
-    </ClCompile>
     <ClCompile Include="window\Window.cpp">
       <Filter>window</Filter>
     </ClCompile>
@@ -113,5 +119,19 @@
     <ClCompile Include="directx\Shader.cpp">
       <Filter>directx</Filter>
     </ClCompile>
+    <ClCompile Include="draw_resource\Triangle_Polygon.cpp">
+      <Filter>draw_resource</Filter>
+    </ClCompile>
+    <ClCompile Include="entory\Application.cpp">
+      <Filter>entory</Filter>
+    </ClCompile>
+    <ClCompile Include="entory\entory.cpp">
+      <Filter>entory</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="asset\shader.hlsl">
+      <Filter>asset</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>
