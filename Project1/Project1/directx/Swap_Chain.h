@@ -4,6 +4,8 @@
 #include"Command_Queue.h"
 #include"../window/Window.h"
 #include<wrl/client.h>
+#include<memory>
+
 
 class Swap_Chain final
 {

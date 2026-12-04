@@ -1,0 +1,42 @@
+#pragma once
+#include"../window/Window.h"
+
+#include<DirectXMath.h>
+
+class Camera final
+{
+public:
+
+	struct ConstantBufferData
+	{
+		DirectX::XMMATRIX view_{}; // ビュー行列
+		DirectX::XMMATRIX projection_{}; // 射影行列
+	};
+public:
+
+	Camera() = default;
+
+	~Camera() = default;
+
+public:
+	// カメラの初期化
+	void Initialize(const Window& window) noexcept;
+
+	// カメラの更新
+	void Update() noexcept;
+
+	// ビュー行列の取得
+	[[nodiscard]] DirectX::XMMATRIX view() const noexcept;
+
+	// 射影行列の取得
+	[[nodiscard]] DirectX::XMMATRIX projection() const noexcept;
+
+private:
+	DirectX::XMMATRIX view_{}; // ビュー行列
+	DirectX::XMMATRIX projection_{}; // 射影行列
+
+	DirectX::XMFLOAT3 position_ {}; // カメラの位置
+	DirectX::XMFLOAT3 target_{}; // カメラの注視点
+	DirectX::XMFLOAT3 up_{}; // カメラの上方向}
+};
+

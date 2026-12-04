@@ -1,5 +1,6 @@
 #pragma once
 #include<string_view>
+#include<memory>
 
 #include"../window/Window.h"
 #include"../directx/Device.h"
@@ -14,7 +15,12 @@
 #include"../directx/Root_Signature.h"
 #include"../directx/Shader.h"
 #include"../directx/Pipline_State_Object.h"
+#include"../directx/ConstantBuffer.h"
+
 #include"../draw_resource/Triangle_Polygon.h"
+
+#include"../object/Camera.h"
+#include"../object/Enemy.h"
 
 namespace {
 	constexpr std::string_view APP_NAME = "MyApp";
@@ -34,7 +40,7 @@ public:
 
 
 private:
-	Window windowInstance_{}; //ウィンドウインスタンス
+	Window windowInstance_{};
 	DXGI dxgiInstance_{};
 	Device deviceInstance_{};
 	Command_Queue commandQueueInstance_{};
@@ -51,6 +57,13 @@ private:
 	Root_Signature rootSignatureInstance_{};
 	Shader shaderInstance_{};
 	Pipline_State_Object piplineStateObjectInstance_{};
+	Descriptor_Heap constantBufferDescriptorHeapInstance_{};
+	
 	Triangle_Polygon trianglePolygonInstance_{};
+	Enemy enemyInstance_{};
+	ConstantBuffer triangleConstantBufferInstance_{};
+
+	Camera cameraInstance_{};
+	ConstantBuffer cameraConstantBufferInstance_{};
 };
 

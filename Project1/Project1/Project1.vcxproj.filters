@@ -28,6 +28,9 @@
     <Filter Include="draw_resource">
       <UniqueIdentifier>{457f06d0-48b8-40ba-a825-eb54e17f5a82}</UniqueIdentifier>
     </Filter>
+    <Filter Include="object">
+      <UniqueIdentifier>{24224db3-30f3-4d99-ae4c-404789e0402d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="window\Window.h">
@@ -78,6 +81,18 @@
     <ClInclude Include="entory\Application.h">
       <Filter>entory</Filter>
     </ClInclude>
+    <ClInclude Include="object\Object.h">
+      <Filter>object</Filter>
+    </ClInclude>
+    <ClInclude Include="object\Enemy.h">
+      <Filter>object</Filter>
+    </ClInclude>
+    <ClInclude Include="object\Camera.h">
+      <Filter>object</Filter>
+    </ClInclude>
+    <ClInclude Include="directx\ConstantBuffer.h">
+      <Filter>directx</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="window\Window.cpp">
@@ -127,6 +142,18 @@
     </ClCompile>
     <ClCompile Include="entory\entory.cpp">
       <Filter>entory</Filter>
+    </ClCompile>
+    <ClCompile Include="object\Object.cpp">
+      <Filter>object</Filter>
+    </ClCompile>
+    <ClCompile Include="object\Enemy.cpp">
+      <Filter>object</Filter>
+    </ClCompile>
+    <ClCompile Include="object\Camera.cpp">
+      <Filter>object</Filter>
+    </ClCompile>
+    <ClCompile Include="directx\ConstantBuffer.cpp">
+      <Filter>directx</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

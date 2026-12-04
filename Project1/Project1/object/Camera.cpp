@@ -1,0 +1,36 @@
+#include "Camera.h"
+#include<cmath>
+
+namespace {
+	constexpr float eyeMoveSpeed = 0.1f; // カメラの移動速度
+	constexpr float destTargetToView = -5.0f; // 注視点からビュー行列までの距離
+}
+
+void Camera::Initialize(const Window& window) noexcept
+{
+	position_ = DirectX::XMFLOAT3{ 0.0f, 0.0f, destTargetToView }; // カメラの初期位置
+	target_ = DirectX::XMFLOAT3{ 0.0f, 0.0f, 0.0f }; // 注視点の初期位置
+	up_ = DirectX::XMFLOAT3{ 0.0f, 1.0f, 0.0f }; // 上方向の初期値
+
+	projection_ = DirectX::XMMatrixPerspectiveFovLH(DirectX::XM_PIDIV4, window.Size().first / window.Size().second, 0.1f, 100.0f); // 射影行列の初期化
+}
+
+void Camera::Update() noexcept
+{
+	static float angle = 0.0f;
+	angle += eyeMoveSpeed; // カメラの回転角度を更新
+	position_.x = destTargetToView * std::sinf(angle); // カメラの位置を更新
+	position_.z = destTargetToView * std::cosf(angle); // カメラの位置を更新
+
+	view_ = DirectX::XMMatrixLookAtLH(DirectX::XMLoadFloat3(&position_), DirectX::XMLoadFloat3(&target_), DirectX::XMLoadFloat3(&up_)); // ビュー行列の更新
+}
+
+DirectX::XMMATRIX Camera::view() const noexcept
+{
+	return view_;
+}
+
+DirectX::XMMATRIX Camera::projection() const noexcept
+{
+	return projection_;
+}

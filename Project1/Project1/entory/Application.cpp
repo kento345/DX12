@@ -1,12 +1,37 @@
 #include "Application.h"
+
+#include"../window/ScaleWindow.h"
+#include"../window/FullScreen.h"
+
 #include<cassert>
+namespace {
+	bool windowScale = false;
+}
 
 bool Application::initialize(HINSTANCE instance) noexcept
 {
+/*	if (windowScale) {
+		auto win = std::make_unique<ScaleWindow>();
+		if (S_OK != win->create(instance, APP_NAME, 1280, 720)) {
+			assert(false && "Windowの作成に失敗");
+			return false;
+		}
+		windowInstance_ = std::move(win);
+	}
+	else
+	{
+		auto win = std::make_unique<FullScreen>();
+		if (S_OK != win->create(instance, APP_NAME)) {
+			assert(false && "Windowの作成に失敗");
+			return false;
+		}
+		windowInstance_ = std::move(win);
+	}*/
 	if (S_OK != windowInstance_.create(instance, APP_NAME, 1280, 720)) {
 		assert(false && "Windowの作成に失敗");
 		return false;
 	}
+
 	if (!dxgiInstance_.setDisplayAdapter()) {
 		assert(false && "DXGIの作成に失敗");
 		return false;
@@ -65,6 +90,21 @@ bool Application::initialize(HINSTANCE instance) noexcept
 		return false;
 	}
 
+	cameraInstance_.Initialize(windowInstance_);
+	if (!constantBufferDescriptorHeapInstance_.create(deviceInstance_, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, 2, true)) {
+		assert(false && "ConstantBufferDescriptorHeapの作成に失敗");
+		return false;
+	}
+	if (!cameraConstantBufferInstance_.create(deviceInstance_, constantBufferDescriptorHeapInstance_, sizeof(Camera::ConstantBufferData),0)) {
+		assert(false && "CameraConstantBufferの作成に失敗");
+		return false;
+	}
+
+	if (!triangleConstantBufferInstance_.create(deviceInstance_, constantBufferDescriptorHeapInstance_,sizeof(Enemy::ConstantBufferData),1)) {
+		assert(false && "TriangleConstantBufferの作成に失敗");
+		return false;
+	}
+
 	return true;
 }
 
@@ -108,6 +148,8 @@ void Application::loop() noexcept
 		commandListInstance_.get()->SetGraphicsRootSignature(rootSignatureInstance_.get());
 
 		const auto [w, h] = windowInstance_.Size();
+		
+		//ビューポート(描画位置とサイズの変更)
 		D3D12_VIEWPORT viewport{};
 		viewport.TopLeftX = 0.0f;
 		viewport.TopLeftY = 0.0f;
@@ -117,6 +159,7 @@ void Application::loop() noexcept
 		viewport.MaxDepth = 1.0f;
 		commandListInstance_.get()->RSSetViewports(1, &viewport);
 
+		//シザー矩形の設定(画面外に行ったら描画しない)
 		D3D12_RECT scissorRect{};
 		scissorRect.left = 0;
 		scissorRect.top = 0;

@@ -22,6 +22,7 @@
     <ClInclude Include="directx\Command_Allocator.h" />
     <ClInclude Include="directx\Command_List.h" />
     <ClInclude Include="directx\Command_Queue.h" />
+    <ClInclude Include="directx\ConstantBuffer.h" />
     <ClInclude Include="directx\Descriptor_Heap.h" />
     <ClInclude Include="directx\Device.h" />
     <ClInclude Include="directx\DXGI.h" />
@@ -34,12 +35,16 @@
     <ClInclude Include="draw_resource\TemplatePolygon.h" />
     <ClInclude Include="draw_resource\Triangle_Polygon.h" />
     <ClInclude Include="entory\Application.h" />
+    <ClInclude Include="object\Camera.h" />
+    <ClInclude Include="object\Enemy.h" />
+    <ClInclude Include="object\Object.h" />
     <ClInclude Include="window\Window.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="directx\Command_Allocator.cpp" />
     <ClCompile Include="directx\Command_List.cpp" />
     <ClCompile Include="directx\Command_Queue.cpp" />
+    <ClCompile Include="directx\ConstantBuffer.cpp" />
     <ClCompile Include="directx\Descriptor_Heap.cpp" />
     <ClCompile Include="directx\Device.cpp" />
     <ClCompile Include="directx\DXGI.cpp" />
@@ -52,6 +57,9 @@
     <ClCompile Include="draw_resource\Triangle_Polygon.cpp" />
     <ClCompile Include="entory\Application.cpp" />
     <ClCompile Include="entory\entory.cpp" />
+    <ClCompile Include="object\Camera.cpp" />
+    <ClCompile Include="object\Enemy.cpp" />
+    <ClCompile Include="object\Object.cpp" />
     <ClCompile Include="window\Window.cpp" />
   </ItemGroup>
   <ItemGroup>
