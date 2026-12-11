@@ -26,10 +26,10 @@ public:
 	void Update() noexcept;
 
 	// ビュー行列の取得
-	[[nodiscard]] DirectX::XMMATRIX view() const noexcept;
+	[[nodiscard]] DirectX::XMMATRIX XM_CALLCONV view() const noexcept;
 
 	// 射影行列の取得
-	[[nodiscard]] DirectX::XMMATRIX projection() const noexcept;
+	[[nodiscard]] DirectX::XMMATRIX XM_CALLCONV projection() const noexcept;
 
 private:
 	DirectX::XMMATRIX view_{}; // ビュー行列

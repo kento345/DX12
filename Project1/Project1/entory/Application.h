@@ -20,7 +20,7 @@
 #include"../draw_resource/Triangle_Polygon.h"
 
 #include"../object/Camera.h"
-#include"../object/Enemy.h"
+#include"../object/Triangle.h"
 
 namespace {
 	constexpr std::string_view APP_NAME = "MyApp";
@@ -60,7 +60,7 @@ private:
 	Descriptor_Heap constantBufferDescriptorHeapInstance_{};
 	
 	Triangle_Polygon trianglePolygonInstance_{};
-	Enemy enemyInstance_{};
+	Triangle triangleInstance_{};
 	ConstantBuffer triangleConstantBufferInstance_{};
 
 	Camera cameraInstance_{};

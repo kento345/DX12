@@ -25,12 +25,12 @@ void Camera::Update() noexcept
 	view_ = DirectX::XMMatrixLookAtLH(DirectX::XMLoadFloat3(&position_), DirectX::XMLoadFloat3(&target_), DirectX::XMLoadFloat3(&up_)); // ビュー行列の更新
 }
 
-DirectX::XMMATRIX Camera::view() const noexcept
+DirectX::XMMATRIX XM_CALLCONV Camera::view() const noexcept
 {
 	return view_;
 }
 
-DirectX::XMMATRIX Camera::projection() const noexcept
+DirectX::XMMATRIX XM_CALLCONV Camera::projection() const noexcept
 {
 	return projection_;
 }

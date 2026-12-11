@@ -91,6 +91,9 @@ bool Application::initialize(HINSTANCE instance) noexcept
 	}
 
 	cameraInstance_.Initialize(windowInstance_);
+	triangleInstance_.Initialize();
+
+
 	if (!constantBufferDescriptorHeapInstance_.create(deviceInstance_, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, 2, true)) {
 		assert(false && "ConstantBufferDescriptorHeapの作成に失敗");
 		return false;
@@ -100,7 +103,7 @@ bool Application::initialize(HINSTANCE instance) noexcept
 		return false;
 	}
 
-	if (!triangleConstantBufferInstance_.create(deviceInstance_, constantBufferDescriptorHeapInstance_,sizeof(Enemy::ConstantBufferData),1)) {
+	if (!triangleConstantBufferInstance_.create(deviceInstance_, constantBufferDescriptorHeapInstance_,sizeof(Triangle::ConstBufferData),1)) {
 		assert(false && "TriangleConstantBufferの作成に失敗");
 		return false;
 	}
@@ -124,6 +127,9 @@ void Application::loop() noexcept
 {
 	while (windowInstance_.massageloop())
 	{
+		cameraInstance_.Update();
+		triangleInstance_.Update();
+
 		const auto backBufferIndex = swapChainInstance_.get()->GetCurrentBackBufferIndex();
 		
 		if (frameFenceValue_[backBufferIndex] != 0) {
@@ -167,7 +173,33 @@ void Application::loop() noexcept
 		scissorRect.bottom = h;
 		commandListInstance_.get()->RSSetScissorRects(1, &scissorRect);
 
-		trianglePolygonInstance_.draw(commandListInstance_);
+		{
+			ID3D12DescriptorHeap* p[] = { constantBufferDescriptorHeapInstance_.get() };
+			commandListInstance_.get()->SetDescriptorHeaps(1, p);
+
+			Camera::ConstantBufferData cameraData{
+			DirectX::XMMatrixTranspose(cameraInstance_.view()),
+			DirectX::XMMatrixTranspose(cameraInstance_.projection()),
+			};
+
+			UINT8* pCameraData{};
+			cameraConstantBufferInstance_.constantBuffer()->Map(0, nullptr, reinterpret_cast<void**>(&pCameraData));
+			memcpy_s(pCameraData, sizeof(cameraData), &cameraData, sizeof(cameraData));
+			cameraConstantBufferInstance_.constantBuffer()->Unmap(0, nullptr);
+			commandListInstance_.get()->SetGraphicsRootDescriptorTable(0, cameraConstantBufferInstance_.getGPUDescriptorHandle());
+
+			Triangle::ConstBufferData triangleData{
+				DirectX::XMMatrixTranspose(triangleInstance_.world()),
+				triangleInstance_.color(),
+			};
+			UINT8* pTriangleData{};
+			triangleConstantBufferInstance_.constantBuffer()->Map(0, nullptr, reinterpret_cast<void**>(&pTriangleData));
+			memcpy_s(pTriangleData, sizeof(triangleData), &triangleData, sizeof(triangleData));
+			triangleConstantBufferInstance_.constantBuffer()->Unmap(0, nullptr);
+			commandListInstance_.get()->SetGraphicsRootDescriptorTable(1, triangleConstantBufferInstance_.getGPUDescriptorHandle());
+
+			trianglePolygonInstance_.draw(commandListInstance_);
+		}
 
 		auto rtToP = resourceBarrier(renderTargetInstance_.get(backBufferIndex), D3D12_RESOURCE_STATE_RENDER_TARGET, D3D12_RESOURCE_STATE_PRESENT);
 		commandListInstance_.get()->ResourceBarrier(1, &rtToP);

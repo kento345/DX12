@@ -29,7 +29,7 @@ ID3D12DescriptorHeap* Descriptor_Heap::get() const noexcept
 
 D3D12_DESCRIPTOR_HEAP_TYPE Descriptor_Heap::getType() const noexcept
 {
-    if (!type_) {
+    if (!descriptorHeap_) {
         assert(false && "ディスクリプタヒープのタイプが未設定 ");
     }
     return type_;
