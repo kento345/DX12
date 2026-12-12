@@ -36,11 +36,11 @@ bool Application::initialize(HINSTANCE instance) noexcept
 		assert(false && "DXGIの作成に失敗");
 		return false;
 	}
-	if (!deviceInstance_.create(dxgiInstance_)) {
+	if (!Device::Instance().create(dxgiInstance_)) {
 		assert(false && "Deviceの作成に失敗");
 		return false;
 	}
-	if (!commandQueueInstance_.create(deviceInstance_)) {
+	if (!commandQueueInstance_.create()) {
 		assert(false && "CommandQueueの作成に失敗");
 		return false;
 	}
@@ -48,63 +48,73 @@ bool Application::initialize(HINSTANCE instance) noexcept
 		assert(false && "SwapChainの作成に失敗");
 		return false;
 	}
-	if (!descriptorHeapInstance_.create(deviceInstance_, D3D12_DESCRIPTOR_HEAP_TYPE_RTV, swapChainInstance_.getDesc().BufferCount)) {
+	if (!descriptorHeapInstance_.create(D3D12_DESCRIPTOR_HEAP_TYPE_RTV, swapChainInstance_.getDesc().BufferCount)) {
 		assert(false && "DescriptorHeapの作成に失敗");
 		return false;
 	}
-	if (!renderTargetInstance_.createBackBuffer(deviceInstance_, swapChainInstance_, descriptorHeapInstance_)) {
+	if (!renderTargetInstance_.createBackBuffer(swapChainInstance_, descriptorHeapInstance_)) {
 		assert(false && "RenderTargetの作成に失敗");
 		return false;
 	}
-	if (!commandAllocatorInstance_[0].create(deviceInstance_, D3D12_COMMAND_LIST_TYPE_DIRECT)) {
+	if (!commandAllocatorInstance_[0].create(D3D12_COMMAND_LIST_TYPE_DIRECT)) {
 		assert(false && "CommandAllocator1を作成に失敗");
 		return false;
 	}
-	if (!commandAllocatorInstance_[1].create(deviceInstance_, D3D12_COMMAND_LIST_TYPE_DIRECT)) {
+	if (!commandAllocatorInstance_[1].create(D3D12_COMMAND_LIST_TYPE_DIRECT)) {
 		assert(false && "CommandAllocator2の作成に失敗 ");
 		return false;
 	}
-	if (!commandListInstance_.create(deviceInstance_, commandAllocatorInstance_[0])) {
+	if (!commandListInstance_.create(commandAllocatorInstance_[0])) {
 		assert(false && "CommandListの作成に失敗 ");
 		return false;
 	}
-	if (!fenceInstance_.create(deviceInstance_)) {
+	if (!fenceInstance_.create()) {
 		assert(false && "Fenceの作成に失敗 ");
 		return false;
 	}
 
-	if (!trianglePolygonInstance_.create(deviceInstance_)) {
+	if (!trianglePolygonInstance_.create()) {
 		assert(false && "TrianglePolygonの作成に失敗");
 		return false;
 	}
-	if (!rootSignatureInstance_.create(deviceInstance_)) {
+	if (!quadPolygonInstance_.create()) {
+		assert(false && "QuadPolygonの作成に失敗");
+		return false;
+	}
+
+	if (!rootSignatureInstance_.create()) {
 		assert(false && "Root_Signatureの作成に失敗");
 		return false;
 	}
-	if (!shaderInstance_.create(deviceInstance_)) {
+	if (!shaderInstance_.create()) {
 		assert(false && "Shaderの作成に失敗");
 		return false;
 	}
-	if (!piplineStateObjectInstance_.create(deviceInstance_,shaderInstance_, rootSignatureInstance_)) {
+	if (!piplineStateObjectInstance_.create(shaderInstance_, rootSignatureInstance_)) {
 		assert(false && "Pipline_State_Objectの作成に失敗");
 		return false;
 	}
 
 	cameraInstance_.Initialize(windowInstance_);
 	triangleObjectInstance_.Initialize();
+	quadObjectInstance_.Initialize();
 
 
-	if (!constantBufferDescriptorHeapInstance_.create(deviceInstance_, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, 2, true)) {
+	if (!constantBufferDescriptorHeapInstance_.create(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, 3, true)) {
 		assert(false && "ConstantBufferDescriptorHeapの作成に失敗");
 		return false;
 	}
-	if (!cameraConstantBufferInstance_.create(deviceInstance_, constantBufferDescriptorHeapInstance_, sizeof(Camera::ConstantBufferData),0)) {
+	if (!cameraConstantBufferInstance_.create(constantBufferDescriptorHeapInstance_, sizeof(Camera::ConstantBufferData),0)) {
 		assert(false && "CameraConstantBufferの作成に失敗");
 		return false;
 	}
 
-	if (!triangleConstantBufferInstance_.create(deviceInstance_, constantBufferDescriptorHeapInstance_,sizeof(Triangle::ConstBufferData),1)) {
+	if (!triangleConstantBufferInstance_.create(constantBufferDescriptorHeapInstance_,sizeof(Triangle::ConstBufferData),1)) {
 		assert(false && "TriangleConstantBufferの作成に失敗");
+		return false;
+	}
+	if (!quadConstantBufferInstance_.create(constantBufferDescriptorHeapInstance_, sizeof(Quad::ConstBufferData), 2)) {
+		assert(false && "QuadConstantBufferの作成に失敗");
 		return false;
 	}
 
@@ -129,6 +139,7 @@ void Application::loop() noexcept
 	{
 		cameraInstance_.Update();
 		triangleObjectInstance_.Update();
+		quadObjectInstance_.Update();
 
 		const auto backBufferIndex = swapChainInstance_.get()->GetCurrentBackBufferIndex();
 		
@@ -143,7 +154,7 @@ void Application::loop() noexcept
 		auto pToRT = resourceBarrier(renderTargetInstance_.get(backBufferIndex), D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_RENDER_TARGET);
 		commandListInstance_.get()->ResourceBarrier(1, &pToRT);
 
-		D3D12_CPU_DESCRIPTOR_HANDLE handles[] = { renderTargetInstance_.getDescriptorHandle(deviceInstance_,descriptorHeapInstance_,backBufferIndex) };
+		D3D12_CPU_DESCRIPTOR_HANDLE handles[] = { renderTargetInstance_.getDescriptorHandle(descriptorHeapInstance_,backBufferIndex) };
 
 		commandListInstance_.get()->OMSetRenderTargets(1, handles, false, nullptr);
 
@@ -197,8 +208,22 @@ void Application::loop() noexcept
 			memcpy_s(pTriangleData, sizeof(triangleData), &triangleData, sizeof(triangleData));
 			triangleConstantBufferInstance_.constantBuffer()->Unmap(0, nullptr);
 			commandListInstance_.get()->SetGraphicsRootDescriptorTable(1, triangleConstantBufferInstance_.getGPUDescriptorHandle());
-
+			
 			trianglePolygonInstance_.draw(commandListInstance_);
+
+			Quad::ConstBufferData quadData{
+				DirectX::XMMatrixTranspose(quadObjectInstance_.world()),
+				quadObjectInstance_.color()
+			};
+			UINT8* pQuadData{};
+			quadConstantBufferInstance_.constantBuffer()->Map(0, nullptr, reinterpret_cast<void**>(&pQuadData));
+			memcpy_s(pQuadData, sizeof(quadData), &quadData, sizeof(quadData));
+			quadConstantBufferInstance_.constantBuffer()->Unmap(0, nullptr);
+			commandListInstance_.get()->SetGraphicsRootDescriptorTable(1, quadConstantBufferInstance_.getGPUDescriptorHandle());
+
+			quadPolygonInstance_.draw(commandListInstance_);
+
+
 		}
 
 		auto rtToP = resourceBarrier(renderTargetInstance_.get(backBufferIndex), D3D12_RESOURCE_STATE_RENDER_TARGET, D3D12_RESOURCE_STATE_PRESENT);

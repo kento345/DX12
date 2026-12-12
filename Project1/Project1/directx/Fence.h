@@ -11,7 +11,7 @@ public:
 
 public:
 
-	[[nodiscard]] bool create(const Device& device)noexcept;
+	[[nodiscard]] bool create()noexcept;
 
 	void wait(UINT fenceValue)const noexcept;
 

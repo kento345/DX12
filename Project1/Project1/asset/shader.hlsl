@@ -49,4 +49,5 @@ VSOutput vs(VSInput input)
 float4 ps(PSInput input) : SV_TARGET
 {
     return input.color * color;
+    //return color;
 }

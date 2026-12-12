@@ -2,7 +2,7 @@
 
 #include<cassert>
 
-bool Pipline_State_Object::create(const Device& device, const Shader& shader, const Root_Signature& rootSignature) noexcept
+bool Pipline_State_Object::create(const Shader& shader, const Root_Signature& rootSignature) noexcept
 {
 	D3D12_INPUT_ELEMENT_DESC inputElementDesces[] = {
 		{"POSITION",0,DXGI_FORMAT_R32G32B32A32_FLOAT,0,0,D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA,0},
@@ -55,7 +55,7 @@ bool Pipline_State_Object::create(const Device& device, const Shader& shader, co
 	psoDesc.NumRenderTargets = 1;
 	psoDesc.RTVFormats[0] = DXGI_FORMAT_R8G8B8A8_UNORM;
 	psoDesc.SampleDesc.Count = 1;
-	auto res = device.get()->CreateGraphicsPipelineState(&psoDesc, IID_PPV_ARGS(&piplinState_));
+	auto res = Device::Instance().get()->CreateGraphicsPipelineState(&psoDesc, IID_PPV_ARGS(&piplinState_));
 	if (FAILED(res)) {
 		assert(false && "パイプラインステートの作成に失敗");
 	}

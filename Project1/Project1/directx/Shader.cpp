@@ -5,7 +5,7 @@
 #include<d3dcompiler.h>
 #pragma comment(lib,"d3dcompiler.lib")
 
-bool Shader::create(const Device& device) noexcept
+bool Shader::create() noexcept
 {
     const std::string filePath = "asset/shader.hlsl";
     const std::wstring temp = std::wstring(filePath.begin(), filePath.end());

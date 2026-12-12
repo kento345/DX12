@@ -13,9 +13,9 @@ public:
 	~Render_Target() = default;
 
 public:
-	[[nodiscard]] bool createBackBuffer(const Device& device, const Swap_Chain& swapChain, const Descriptor_Heap& heap)noexcept;
+	[[nodiscard]] bool createBackBuffer(const Swap_Chain& swapChain, const Descriptor_Heap& heap)noexcept;
 
-	[[nodiscard]] D3D12_CPU_DESCRIPTOR_HANDLE getDescriptorHandle(const Device& device, const Descriptor_Heap& heap, UINT index)const noexcept;
+	[[nodiscard]] D3D12_CPU_DESCRIPTOR_HANDLE getDescriptorHandle(const Descriptor_Heap& heap, UINT index)const noexcept;
 
 	[[nodiscard]] ID3D12Resource* get(uint32_t index)const noexcept;
 

@@ -11,7 +11,7 @@ public:
 
 public:
 
-	[[nodiscard]] bool create(const Device& device,const D3D12_COMMAND_LIST_TYPE type)noexcept;
+	[[nodiscard]] bool create(const D3D12_COMMAND_LIST_TYPE type)noexcept;
 
 	void reset()noexcept;
 

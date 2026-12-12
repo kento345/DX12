@@ -19,8 +19,8 @@ void Camera::Update() noexcept
 {
 	static float angle = 0.0f;
 	angle += eyeMoveSpeed; // カメラの回転角度を更新
-	position_.x = destTargetToView * std::sinf(angle); // カメラの位置を更新
-	position_.z = destTargetToView * std::cosf(angle); // カメラの位置を更新
+/*	position_.x = destTargetToView * std::sinf(angle); // カメラの位置を更新
+	position_.z = destTargetToView * std::cosf(angle); // カメラの位置を更新*/
 
 	view_ = DirectX::XMMatrixLookAtLH(DirectX::XMLoadFloat3(&position_), DirectX::XMLoadFloat3(&target_), DirectX::XMLoadFloat3(&up_)); // ビュー行列の更新
 }
