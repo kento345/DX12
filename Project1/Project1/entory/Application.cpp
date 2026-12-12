@@ -91,7 +91,7 @@ bool Application::initialize(HINSTANCE instance) noexcept
 	}
 
 	cameraInstance_.Initialize(windowInstance_);
-	triangleInstance_.Initialize();
+	triangleObjectInstance_.Initialize();
 
 
 	if (!constantBufferDescriptorHeapInstance_.create(deviceInstance_, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, 2, true)) {
@@ -128,7 +128,7 @@ void Application::loop() noexcept
 	while (windowInstance_.massageloop())
 	{
 		cameraInstance_.Update();
-		triangleInstance_.Update();
+		triangleObjectInstance_.Update();
 
 		const auto backBufferIndex = swapChainInstance_.get()->GetCurrentBackBufferIndex();
 		
@@ -189,8 +189,8 @@ void Application::loop() noexcept
 			commandListInstance_.get()->SetGraphicsRootDescriptorTable(0, cameraConstantBufferInstance_.getGPUDescriptorHandle());
 
 			Triangle::ConstBufferData triangleData{
-				DirectX::XMMatrixTranspose(triangleInstance_.world()),
-				triangleInstance_.color(),
+				DirectX::XMMatrixTranspose(triangleObjectInstance_.world()),
+				triangleObjectInstance_.color(),
 			};
 			UINT8* pTriangleData{};
 			triangleConstantBufferInstance_.constantBuffer()->Map(0, nullptr, reinterpret_cast<void**>(&pTriangleData));

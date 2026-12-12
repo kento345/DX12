@@ -59,8 +59,6 @@ bool ConstantBuffer::create(Device& device, Descriptor_Heap& descriptorHeap, UIN
 	// 指定されたインデックス分ハンドルを進める
 	gpuHandle_.ptr += descriptorIndex * cbvDescriptorSize;
 
-
-
 	return true;
 }
 

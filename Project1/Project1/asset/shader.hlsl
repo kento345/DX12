@@ -5,6 +5,18 @@ struct VSInput
     float4 color : COLOR;
 };
 
+cbuffer ConstantBuffer : register(b0)
+{
+    matrix view;
+    matrix projection;
+};
+
+cbuffer ConstantBffer : register(b1)
+{
+    matrix world;
+    float4 color;
+}
+
 struct VSOutput
 {
     float4 position : SV_POSITION;
@@ -21,7 +33,13 @@ VSOutput vs(VSInput input)
 {
     VSOutput output;
     
-    output.position = float4(input.position, 1.0f);
+    float4 pos = float4(input.position, 1.0f);
+    
+    pos = mul(pos, world);
+    pos = mul(pos, view);
+    pos = mul(pos, projection);
+    
+    output.position = pos;
     
     output.color = input.color;
     
@@ -30,5 +48,5 @@ VSOutput vs(VSInput input)
 
 float4 ps(PSInput input) : SV_TARGET
 {
-    return input.color;
+    return input.color * color;
 }

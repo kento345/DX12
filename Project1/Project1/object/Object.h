@@ -5,6 +5,12 @@
 class Object
 {
 public:
+
+	struct ConstBufferData {
+		DirectX::XMMATRIX world_{};  /// ワールド行列
+		DirectX::XMFLOAT4 color_{};  /// カラー(RGBA)
+	};
+
 	Object() = default;
 
     virtual ~Object() = default;

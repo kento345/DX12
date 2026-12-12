@@ -60,7 +60,7 @@ private:
 	Descriptor_Heap constantBufferDescriptorHeapInstance_{};
 	
 	Triangle_Polygon trianglePolygonInstance_{};
-	Triangle triangleInstance_{};
+	Triangle triangleObjectInstance_{};
 	ConstantBuffer triangleConstantBufferInstance_{};
 
 	Camera cameraInstance_{};
