@@ -1,0 +1,31 @@
+#pragma once
+#include<Windows.h>
+#include"Window.h"
+
+class FullScreen : public Window
+{
+public:
+	FullScreen() = default;
+	~FullScreen() = default;
+public:
+
+	[[nodiscard]] HRESULT create(HINSTANCE hInstance, std::string_view name)noexcept;
+
+	/// <summary>
+/// メッセージループ
+/// </summary>
+/// <returns></returns>
+	[[nodiscard]] virtual bool massageloop() noexcept;
+
+	/// <summary>
+	/// ハンドル取得
+	/// </summary>
+	/// <returns></returns>
+	[[nodiscard]] virtual HWND handle()const noexcept;
+
+	/// <summary>
+	/// サイズ取得
+	/// </summary>
+	/// <returns>{width, height}</returns>
+	[[nodiscard]] virtual std::pair<int, int> Size()const noexcept;
+};
