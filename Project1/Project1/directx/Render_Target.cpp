@@ -28,7 +28,7 @@ bool Render_Target::createBackBuffer(const Swap_Chain & swapChain, const Descrip
 	return true;
 }
 
-D3D12_CPU_DESCRIPTOR_HANDLE Render_Target::getDescriptorHandle(const Descriptor_Heap& heap, UINT index) const noexcept
+D3D12_CPU_DESCRIPTOR_HANDLE Render_Target::getCpuDescriptorHandle(const Descriptor_Heap& heap, UINT index) const noexcept
 {
 	if (index >= renderTargets_.size() || !renderTargets_[index]) {
 		assert(false && "不要なレンダーターゲットです ");

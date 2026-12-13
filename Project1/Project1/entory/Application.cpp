@@ -2,6 +2,7 @@
 
 #include"../window/ScaleWindow.h"
 #include"../window/FullScreen.h"
+#include"../window/Input.h"
 
 #include<cassert>
 namespace {
@@ -117,6 +118,14 @@ bool Application::initialize(HINSTANCE instance) noexcept
 		assert(false && "QuadConstantBufferの作成に失敗");
 		return false;
 	}
+	if (!depthBufferDescriptorHeapInstance_.create(D3D12_DESCRIPTOR_HEAP_TYPE_DSV, 1)) {
+		assert(false && "デプスバッファ用ディスクリプタヒープの作成に失敗");
+		return false;
+	}
+	if (!depthBufferInstance_.create(depthBufferDescriptorHeapInstance_, windowInstance_)) {
+		assert(false && "デプスバッファの作成に失敗");
+		return false;
+	}
 
 	return true;
 }
@@ -154,14 +163,15 @@ void Application::loop() noexcept
 		auto pToRT = resourceBarrier(renderTargetInstance_.get(backBufferIndex), D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_RENDER_TARGET);
 		commandListInstance_.get()->ResourceBarrier(1, &pToRT);
 
-		D3D12_CPU_DESCRIPTOR_HANDLE handles[] = { renderTargetInstance_.getDescriptorHandle(descriptorHeapInstance_,backBufferIndex) };
+		D3D12_CPU_DESCRIPTOR_HANDLE handles[] = { renderTargetInstance_.getCpuDescriptorHandle(descriptorHeapInstance_,backBufferIndex) };
 
-		commandListInstance_.get()->OMSetRenderTargets(1, handles, false, nullptr);
+		D3D12_CPU_DESCRIPTOR_HANDLE depthHandle = depthBufferInstance_.getCpuDescriptorHandle();
+		commandListInstance_.get()->OMSetRenderTargets(1, handles, false, &depthHandle);
 
 		const float clearColor[] = { 0.2f,0.2f,0.2f,1.0f };
 		commandListInstance_.get()->ClearRenderTargetView(handles[0], clearColor, 0, nullptr);
 
-		commandListInstance_.get()->SetPipelineState(piplineStateObjectInstance_.get());
+		commandListInstance_.get()->ClearDepthStencilView(depthHandle,D3D12_CLEAR_FLAG_DEPTH,1.0f,0,0,nullptr);
 		commandListInstance_.get()->SetGraphicsRootSignature(rootSignatureInstance_.get());
 
 		const auto [w, h] = windowInstance_.Size();
@@ -198,6 +208,8 @@ void Application::loop() noexcept
 			memcpy_s(pCameraData, sizeof(cameraData), &cameraData, sizeof(cameraData));
 			cameraConstantBufferInstance_.constantBuffer()->Unmap(0, nullptr);
 			commandListInstance_.get()->SetGraphicsRootDescriptorTable(0, cameraConstantBufferInstance_.getGPUDescriptorHandle());
+
+			commandListInstance_.get()->SetPipelineState(piplineStateObjectInstance_.get());
 
 			Triangle::ConstBufferData triangleData{
 				DirectX::XMMatrixTranspose(triangleObjectInstance_.world()),

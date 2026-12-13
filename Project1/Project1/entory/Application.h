@@ -16,6 +16,7 @@
 #include"../directx/Shader.h"
 #include"../directx/Pipline_State_Object.h"
 #include"../directx/ConstantBuffer.h"
+#include"../directx/DepthBuffer.h"
 
 #include"../draw_resource/Triangle_Polygon.h"
 #include"../draw_resource/Quad_Polygon.h"
@@ -71,5 +72,8 @@ private:
 
 	Camera cameraInstance_{};
 	ConstantBuffer cameraConstantBufferInstance_{};
+
+	Descriptor_Heap depthBufferDescriptorHeapInstance_{};
+	DepthBuffer depthBufferInstance_{};
 };
 

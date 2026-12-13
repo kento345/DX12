@@ -1,6 +1,8 @@
 #include "Window.h"
 #include<iostream>
 
+#include"Input.h"
+
 namespace {
 	LRESULT CALLBACK WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)noexcept {
 		switch (msg)
@@ -66,6 +68,11 @@ bool Window::massageloop() noexcept
 
 		TranslateMessage(&msg);
 		DispatchMessage(&msg);
+
+		static byte keyState[256]{};
+		if (GetKeyboardState(keyState)) {
+			Input::Instance().updateKeyState(keyState);
+		}
 	}
 	return true;
 }
