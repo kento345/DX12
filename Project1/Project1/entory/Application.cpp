@@ -78,10 +78,13 @@ bool Application::initialize(HINSTANCE instance) noexcept
 		assert(false && "TrianglePolygonの作成に失敗");
 		return false;
 	}
+	triangleObjectInstance_.Initialize({ .2f, 0.0f, -0.1f }, { 1.0,0.0,0.0,1 });
+
 	if (!quadPolygonInstance_.create()) {
 		assert(false && "QuadPolygonの作成に失敗");
 		return false;
 	}
+	quadObjectInstance_.Initialize({ -.2f, 0.0f, 0.1f }, { 0.0,1.0,0.0,1});
 
 	if (!rootSignatureInstance_.create()) {
 		assert(false && "Root_Signatureの作成に失敗");
@@ -97,8 +100,6 @@ bool Application::initialize(HINSTANCE instance) noexcept
 	}
 
 	cameraInstance_.Initialize(windowInstance_);
-	triangleObjectInstance_.Initialize();
-	quadObjectInstance_.Initialize();
 
 
 	if (!constantBufferDescriptorHeapInstance_.create(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, 3, true)) {

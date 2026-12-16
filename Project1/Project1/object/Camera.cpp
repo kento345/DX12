@@ -21,12 +21,12 @@ void Camera::Update() noexcept
 {
 	static float angle = 0.0f;
 
-	if (Input::Instance().getKey(VK_LEFT)) {
+	if (Input::Instance().getKey('A')) {
 		angle += eyeMoveSpeed; // カメラの回転角度を更新
 		position_.x = destTargetToView * std::sinf(angle); // カメラの位置を更新
 		position_.z = destTargetToView * std::cosf(angle); // カメラの位置を更新
 	}
-	if (Input::Instance().getKey(VK_RIGHT)) {
+	if (Input::Instance().getKey('D')) {
 		angle -= eyeMoveSpeed; // カメラの回転角度を更新
 		position_.x = destTargetToView * std::sinf(angle); // カメラの位置を更新
 		position_.z = destTargetToView * std::cosf(angle); // カメラの位置を更新
@@ -36,7 +36,7 @@ void Camera::Update() noexcept
 }
 
 DirectX::XMMATRIX XM_CALLCONV Camera::view() const noexcept
-{
+{ 
 	return view_;
 }
 

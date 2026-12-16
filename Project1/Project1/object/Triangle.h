@@ -9,8 +9,8 @@ public:
 	Triangle() = default;
     ~Triangle() = default;
 
-    void Initialize() noexcept override;
-	
+public:
+
 	void Update() noexcept override;
 
 private:

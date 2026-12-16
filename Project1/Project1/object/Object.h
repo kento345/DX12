@@ -15,7 +15,7 @@ public:
 
     virtual ~Object() = default;
 
-	virtual void Initialize() noexcept = 0;
+	virtual void Initialize(DirectX::XMFLOAT3 pos, DirectX::XMFLOAT4 color) noexcept;
 
 	// オブジェクトの更新処理
      virtual void Update() noexcept = 0;

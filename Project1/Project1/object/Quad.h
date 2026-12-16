@@ -9,7 +9,6 @@ public:
 	~Quad() = default;
 
 public:
-	void Initialize()noexcept override;
 
 	void Update() noexcept override;
 };
