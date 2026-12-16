@@ -12,7 +12,7 @@ public:
 
 public:
 
-	[[nodiscard]] bool create(const Device& device, const Command_Allocator& commandAllocator)noexcept;
+	[[nodiscard]] bool create(const Command_Allocator& commandAllocator)noexcept;
 
 	void reset(const Command_Allocator& commandAllocator)noexcept;
 

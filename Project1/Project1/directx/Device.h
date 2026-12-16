@@ -7,9 +7,11 @@
 class Device final
 {
 public:
-    Device() = default;
-	
-	~Device() = default;
+
+	static Device& Instance() noexcept{
+		static Device instance;
+		return instance;
+	}
 
 public:
 	[[nodiscard]] bool create(const DXGI& dxgi)noexcept;

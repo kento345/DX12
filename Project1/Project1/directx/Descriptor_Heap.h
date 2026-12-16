@@ -9,7 +9,7 @@ public:
 	~Descriptor_Heap() = default;
 
 public:
-	[[nodiscard]] bool create(const Device& device, D3D12_DESCRIPTOR_HEAP_TYPE type, UINT numDescriptors, bool shaderVisible = false)noexcept;
+	[[nodiscard]] bool create(D3D12_DESCRIPTOR_HEAP_TYPE type, UINT numDescriptors, bool shaderVisible = false)noexcept;
 
 	[[nodiscard]] ID3D12DescriptorHeap* get()const noexcept;
 

@@ -10,7 +10,7 @@ public:
 	
 	~ConstantBuffer() = default;
 
-	[[nodiscard]] bool create(Device& device, Descriptor_Heap& descriptorHeap, UINT bufferSize,UINT descriptorIndex) noexcept;
+	[[nodiscard]] bool create(const Descriptor_Heap& descriptorHeap, UINT bufferSize,UINT descriptorIndex) noexcept;
 
 	[[nodiscard]] ID3D12Resource* constantBuffer() const noexcept;
 	

@@ -30,15 +30,15 @@ public:
 	virtual ~TemplatePolygon() = default;
 
 public:
-	[[nodiscard]] virtual bool create(const Device& device) noexcept {
+	[[nodiscard]] virtual bool create() noexcept {
 		if (polygonData_.vertices_.empty() || polygonData_.indices_.empty()) {
 			assert(false && "頂点データまたはインデックスデータが空です");
 			return false;
 		}
-		if (!createVertexBuffer(device)) {
+		if (!createVertexBuffer()) {
 			return false;
 		}
-		if (!createIndexBuffer(device)) {
+		if (!createIndexBuffer()) {
 			return false;
 		}
 		return true;	
@@ -51,7 +51,7 @@ public:
 		command_list.get()->DrawIndexedInstanced(static_cast<UINT>(polygonData_.indices_.size()), 1, 0, 0, 0);
 	}
 
-	[[nodiscard]] virtual bool createVertexBuffer(const Device& device) noexcept {
+	[[nodiscard]] virtual bool createVertexBuffer() noexcept {
 		//頂点データサイズ
 		const auto vertexBufferSize = polygonData_.vertices_.size() * sizeof(Vertex);
 
@@ -75,7 +75,7 @@ public:
 		resourceDesc.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
 		resourceDesc.Flags = D3D12_RESOURCE_FLAG_NONE;
 
-		auto res = device.get()->CreateCommittedResource(
+		auto res = Device::Instance().get()->CreateCommittedResource(
 			&heapProperty,
 			D3D12_HEAP_FLAG_NONE,
 			&resourceDesc,
@@ -106,7 +106,7 @@ public:
 		return true;
 	}
 
-	[[nodiscard]] virtual bool createIndexBuffer(const Device& device) noexcept {
+	[[nodiscard]] virtual bool createIndexBuffer() noexcept {
 		//インデックスデータサイズ
 		const auto indexBufferSize = polygonData_.indices_.size() * sizeof(uint16_t);
 
@@ -130,7 +130,7 @@ public:
 		resourceDesc.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
 		resourceDesc.Flags = D3D12_RESOURCE_FLAG_NONE;
 
-		auto res = device.get()->CreateCommittedResource(
+		auto res = Device::Instance().get()->CreateCommittedResource(
 			&heapProperty,
 			D3D12_HEAP_FLAG_NONE,
 			&resourceDesc,

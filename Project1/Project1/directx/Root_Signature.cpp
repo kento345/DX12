@@ -1,7 +1,7 @@
 #include "Root_Signature.h"
 #include<cassert>
 
-bool Root_Signature::create(const Device& device) noexcept
+bool Root_Signature::create() noexcept
 {
 	D3D12_DESCRIPTOR_RANGE r0{};
 	r0.RangeType = D3D12_DESCRIPTOR_RANGE_TYPE_CBV;
@@ -48,7 +48,7 @@ bool Root_Signature::create(const Device& device) noexcept
 	}
 	else
 	{
-		res = device.get()->CreateRootSignature(0, signature->GetBufferPointer(), signature->GetBufferSize(), IID_PPV_ARGS(&rootSignature_));
+		res = Device::Instance().get()->CreateRootSignature(0, signature->GetBufferPointer(), signature->GetBufferSize(), IID_PPV_ARGS(&rootSignature_));
 		if (!success) {
 			assert(false && "ルートシグネチャの作成に失敗");
 		}

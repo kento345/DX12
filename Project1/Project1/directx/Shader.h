@@ -9,7 +9,7 @@ public:
 	~Shader() = default;
 public:
 
-	[[nodiscard]] bool create(const Device& device)noexcept;
+	[[nodiscard]] bool create()noexcept;
 
 	[[nodiscard]] ID3DBlob* vertexShader()const noexcept;
 

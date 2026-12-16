@@ -13,7 +13,7 @@ public:
 
 public:
 
-	[[nodiscard]] bool create(const Device& device, const Shader& shader, const Root_Signature& rootSignature)noexcept;
+	[[nodiscard]] bool create(const Shader& shader, const Root_Signature& rootSignature)noexcept;
 
 	[[nodiscard]] ID3D12PipelineState* get()const noexcept;
 private:

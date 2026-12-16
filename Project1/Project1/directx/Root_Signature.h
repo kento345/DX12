@@ -10,7 +10,7 @@ public:
 	~Root_Signature() = default;
 
 public:
-	[[nodiscard]] bool create(const Device& device)noexcept;
+	[[nodiscard]] bool create()noexcept;
 
 	[[nodiscard]] ID3D12RootSignature* get()const noexcept;
 

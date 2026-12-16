@@ -2,7 +2,7 @@
 #include<cassert>
 
 
-bool Command_Queue::create(const Device& device) noexcept
+bool Command_Queue::create() noexcept
 {
 	D3D12_COMMAND_QUEUE_DESC desc{};
 	desc.Type = D3D12_COMMAND_LIST_TYPE_DIRECT;
@@ -10,7 +10,7 @@ bool Command_Queue::create(const Device& device) noexcept
 	desc.Flags = D3D12_COMMAND_QUEUE_FLAG_NONE;
 	desc.NodeMask = 0;
 
-	const auto hr = device.get()->CreateCommandQueue(&desc, IID_PPV_ARGS(&commandQueue_));
+	const auto hr = Device::Instance().get()->CreateCommandQueue(&desc, IID_PPV_ARGS(&commandQueue_));
 	if (FAILED(hr)) {
 		assert(false && "コマンドキューの作成に失敗 ");
 		return false;

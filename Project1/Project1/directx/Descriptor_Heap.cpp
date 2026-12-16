@@ -1,7 +1,7 @@
 #include "Descriptor_Heap.h"
 #include<cassert>
 
-bool Descriptor_Heap::create(const Device& device, D3D12_DESCRIPTOR_HEAP_TYPE type, UINT numDescriptors, bool shaderVisible) noexcept
+bool Descriptor_Heap::create(D3D12_DESCRIPTOR_HEAP_TYPE type, UINT numDescriptors, bool shaderVisible) noexcept
 {
     D3D12_DESCRIPTOR_HEAP_DESC heapDesc{};
     heapDesc.Type = type;
@@ -10,7 +10,7 @@ bool Descriptor_Heap::create(const Device& device, D3D12_DESCRIPTOR_HEAP_TYPE ty
 
     type_ = type;
 
-    auto hr = device.get()->CreateDescriptorHeap(&heapDesc, IID_PPV_ARGS(&descriptorHeap_));
+    auto hr = Device::Instance().get()->CreateDescriptorHeap(&heapDesc, IID_PPV_ARGS(&descriptorHeap_));
     if (FAILED(hr)) {
         assert(false && "ディスクリプタヒープの作成に失敗 ");
         return false;

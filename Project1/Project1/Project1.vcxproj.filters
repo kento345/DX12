@@ -93,6 +93,18 @@
     <ClInclude Include="directx\ConstantBuffer.h">
       <Filter>directx</Filter>
     </ClInclude>
+    <ClInclude Include="draw_resource\Quad_Polygon.h">
+      <Filter>draw_resource</Filter>
+    </ClInclude>
+    <ClInclude Include="object\Quad.h">
+      <Filter>object</Filter>
+    </ClInclude>
+    <ClInclude Include="window\Input.h">
+      <Filter>window</Filter>
+    </ClInclude>
+    <ClInclude Include="directx\DepthBuffer.h">
+      <Filter>directx</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="window\Window.cpp">
@@ -153,6 +165,18 @@
       <Filter>object</Filter>
     </ClCompile>
     <ClCompile Include="directx\ConstantBuffer.cpp">
+      <Filter>directx</Filter>
+    </ClCompile>
+    <ClCompile Include="draw_resource\Quad_Polygon.cpp">
+      <Filter>draw_resource</Filter>
+    </ClCompile>
+    <ClCompile Include="object\Quad.cpp">
+      <Filter>object</Filter>
+    </ClCompile>
+    <ClCompile Include="window\Input.cpp">
+      <Filter>window</Filter>
+    </ClCompile>
+    <ClCompile Include="directx\DepthBuffer.cpp">
       <Filter>directx</Filter>
     </ClCompile>
   </ItemGroup>
