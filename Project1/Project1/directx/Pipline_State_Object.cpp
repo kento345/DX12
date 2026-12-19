@@ -36,7 +36,9 @@ bool Pipline_State_Object::create(const Shader& shader, const Root_Signature& ro
 	}
 
 	D3D12_RASTERIZER_DESC rasterizeDesc{};
+	//FillMode : 塗りつぶしか,輪郭か
 	rasterizeDesc.FillMode = D3D12_FILL_MODE_SOLID;
+	//rasterizeDesc.FillMode = D3D12_FILL_MODE_WIREFRAME;
 	rasterizeDesc.CullMode = D3D12_CULL_MODE_NONE;
 	rasterizeDesc.ForcedSampleCount = false;
 	rasterizeDesc.DepthBias = D3D12_DEFAULT_DEPTH_BIAS;
