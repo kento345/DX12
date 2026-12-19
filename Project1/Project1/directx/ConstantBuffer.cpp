@@ -2,10 +2,14 @@
 #include<cassert>
 
 namespace {
-	constexpr auto heapType = D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV;
+	constexpr auto heapType_ = D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV;
 }
 
-bool ConstantBuffer::create(const Descriptor_Heap& descriptorHeap, UINT bufferSize, UINT descriptorIndex) noexcept
+ConstantBuffer::~ConstantBuffer() {
+	DescriptorHeapContainer::Instance().releaseDescriptor(heapType_, descriptorIndex_);
+}
+
+bool ConstantBuffer::create(UINT bufferSize) noexcept
 {
 	const auto size = (sizeof(bufferSize) + 255) & ~255; // 256バイト境界に揃える
 
@@ -34,11 +38,15 @@ bool ConstantBuffer::create(const Descriptor_Heap& descriptorHeap, UINT bufferSi
 		return false;
 	}
 
-	auto heapType = descriptorHeap.getType();
-	if (heapType != D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV) {
-		assert(false && "Descriptor_HeapのタイプがCBV_SRV_UAVではありません");
+	const auto descriptorIndex = DescriptorHeapContainer::Instance().allocaterDescriptor(heapType_);
+	if (!descriptorIndex.has_value()) {
+		assert(false && "コンスタントバッファのディスクリプタ確保に失敗");
 		return false;
 	}
+
+	descriptorIndex_ = descriptorIndex.value();
+
+	auto heap = DescriptorHeapContainer::Instance().get(heapType_);
 
 	D3D12_CONSTANT_BUFFER_VIEW_DESC cbvDesc{};
 	cbvDesc.BufferLocation = constantBuffer_->GetGPUVirtualAddress();
@@ -49,7 +57,7 @@ bool ConstantBuffer::create(const Descriptor_Heap& descriptorHeap, UINT bufferSi
 	// ディスクリプタヒープの開始ハンドルを取得
 	D3D12_CPU_DESCRIPTOR_HANDLE cpuHandle = descriptorHeap.get()->GetCPUDescriptorHandleForHeapStart();
 	// 指定されたインデックス分ハンドルを進める
-	cpuHandle.ptr += descriptorIndex * cbvDescriptorSize;
+	cpuHandle.ptr += descriptorIndex_ * cbvDescriptorSize;
 
 	// コンスタントバッファビューとハンドルを関連付ける
 	Device::Instance().get()->CreateConstantBufferView(&cbvDesc, cpuHandle);
@@ -57,7 +65,7 @@ bool ConstantBuffer::create(const Descriptor_Heap& descriptorHeap, UINT bufferSi
 	// GPU 用ディスクリプタハンドルを保存
 	gpuHandle_ = descriptorHeap.get()->GetGPUDescriptorHandleForHeapStart();
 	// 指定されたインデックス分ハンドルを進める
-	gpuHandle_.ptr += descriptorIndex * cbvDescriptorSize;
+	gpuHandle_.ptr += descriptorIndex_ * cbvDescriptorSize;
 
 	return true;
 }

@@ -1,5 +1,5 @@
 #include "Game_Object.h"
-#include"../draw_resource/"
+#include"../draw_resource/ShapeContainer.h"
 #include<cmath>
 
 namespace {
@@ -16,6 +16,14 @@ namespace game {
 
 	void Game_Object::setDrawCommand(const Command_List& commandList, UINT slot)noexcept {
 		Object::setDrawCommand(commandList, slot);
-		
+		ShapeContainer::Instance().draw(commandList,shapeId_);
 	}
+
+	void Game_Object::createDrawBuffer()noexcept {
+		if (!constantBuffer_.create(sizeof(ConstBufferData))) {
+			assert(false && "GameObjectコンスタントバッファの作成に失敗");
+		}
+	}
+
+
 }
