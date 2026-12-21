@@ -1,15 +1,18 @@
 #pragma once
-#include"Object.h"
+#include"Game_Object.h"
 
-class Quad : public Object
-{
-public:
-	Quad() = default;
-	
-	~Quad() = default;
+namespace game {
+	class Quad : public Game_Object
+	{
+	public:
+		Quad() = default;
 
-public:
+		virtual ~Quad() = default;
 
-	void Update() noexcept override;
-};
+	public:
 
+		virtual void Initialize()noexcept override;
+
+		virtual void Update() noexcept override;
+	};
+}

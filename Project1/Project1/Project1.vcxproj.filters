@@ -114,6 +114,9 @@
     <ClInclude Include="draw_resource\ShapeContainer.h">
       <Filter>draw_resource</Filter>
     </ClInclude>
+    <ClInclude Include="object\Game_Object_Manager.h">
+      <Filter>object</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="window\Window.cpp">
@@ -193,6 +196,9 @@
     </ClCompile>
     <ClCompile Include="draw_resource\ShapeContainer.cpp">
       <Filter>draw_resource</Filter>
+    </ClCompile>
+    <ClCompile Include="object\Game_Object_Manager.cpp">
+      <Filter>object</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -2,17 +2,23 @@
 
 #include<cassert>
 
+namespace {
+	constexpr auto heapType_ = D3D12_DESCRIPTOR_HEAP_TYPE_RTV;
+}
 
-bool Render_Target::createBackBuffer(const Swap_Chain & swapChain, const Descriptor_Heap & heap) noexcept
+Render_Target::~Render_Target() {
+	renderTargets_.clear();
+}
+
+bool Render_Target::createBackBuffer(const Swap_Chain & swapChain) noexcept
 {
 	const auto& desc = swapChain.getDesc();
 
 	renderTargets_.resize(desc.BufferCount);
 
-	auto handle = heap.get()->GetCPUDescriptorHandleForHeapStart();
-
-	auto heapType = heap.getType();
-	assert(heapType == D3D12_DESCRIPTOR_HEAP_TYPE_RTV && "ディスクリプタヒープのタイプがRTVではありません");
+	auto heap = DescriptorHeapContainer::Instance().get(heapType_);
+	
+	auto handle = heap->GetCPUDescriptorHandleForHeapStart();
 
 	for (uint8_t i = 0;i < desc.BufferCount;i++) {
 		const auto hr = swapChain.get()->GetBuffer(i, IID_PPV_ARGS(&renderTargets_[i]));
@@ -28,15 +34,14 @@ bool Render_Target::createBackBuffer(const Swap_Chain & swapChain, const Descrip
 	return true;
 }
 
-D3D12_CPU_DESCRIPTOR_HANDLE Render_Target::getCpuDescriptorHandle(const Descriptor_Heap& heap, UINT index) const noexcept
+D3D12_CPU_DESCRIPTOR_HANDLE Render_Target::getCpuDescriptorHandle(UINT index) const noexcept
 {
 	if (index >= renderTargets_.size() || !renderTargets_[index]) {
 		assert(false && "不要なレンダーターゲットです ");
 	}
-	auto handle = heap.get()->GetCPUDescriptorHandleForHeapStart();
+	auto heap = DescriptorHeapContainer::Instance().get(heapType_);
 
-	auto heapType = heap.getType();
-	assert(heapType == D3D12_DESCRIPTOR_HEAP_TYPE_RTV && "ディスクリプタヒープのタイプが RTV ではありません");
+	auto handle = heap->GetCPUDescriptorHandleForHeapStart();
 	
 	handle.ptr += index * Device::Instance().get()->GetDescriptorHandleIncrementSize(heapType);
 	return handle;

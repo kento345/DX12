@@ -41,6 +41,8 @@ namespace game {
 
 		[[nodiscard]] DirectX::XMFLOAT4 color()const noexcept;
 
+		[[nodiscard]] float radius() noexcept { return radius_; };
+
 	protected:
 		DirectX::XMMATRIX world_ = DirectX::XMMatrixIdentity();
 		DirectX::XMFLOAT4 color_ = DirectX::XMFLOAT4(1.0, 1.0, 1.0, 1.0);

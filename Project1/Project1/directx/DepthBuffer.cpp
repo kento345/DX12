@@ -1,7 +1,12 @@
 #include "DepthBuffer.h"
 #include<cassert>
 
-bool DepthBuffer::create(const Descriptor_Heap& heap, const Window& window) noexcept
+namespace {
+	constexpr auto heapType_ = D3D12_DESCRIPTOR_HEAP_TYPE_DSV;
+}
+
+
+bool DepthBuffer::create(const Window& window) noexcept
 {
 	const auto [w, h] = window.Size();
 
@@ -37,18 +42,14 @@ bool DepthBuffer::create(const Descriptor_Heap& heap, const Window& window) noex
 		return false;
 	}
 
-	auto heapType = heap.getType();
-	if (heapType != D3D12_DESCRIPTOR_HEAP_TYPE_DSV) {
-		assert(false && "ディスクリプタヒープタイプがDSVではありません");
-		 false;
-	}
+	auto heap = DescriptorHeapContainer::Instance().get(heapType_);
 
 	D3D12_DEPTH_STENCIL_VIEW_DESC dsvDesc{};
 	dsvDesc.Format = depthDesc.Format;
 	dsvDesc.ViewDimension = D3D12_DSV_DIMENSION_TEXTURE2D;
 	dsvDesc.Flags = D3D12_DSV_FLAG_NONE;
 
-	handle_ = heap.get()->GetCPUDescriptorHandleForHeapStart();
+	handle_ = heap->GetCPUDescriptorHandleForHeapStart();
 	Device::Instance().get()->CreateDepthStencilView(depthBuffer_.Get(), &dsvDesc, handle_);
 
 	return true;

@@ -40,6 +40,7 @@
     <ClInclude Include="entory\Application.h" />
     <ClInclude Include="object\Camera.h" />
     <ClInclude Include="object\Game_Object.h" />
+    <ClInclude Include="object\Game_Object_Manager.h" />
     <ClInclude Include="object\Quad.h" />
     <ClInclude Include="object\Triangle.h" />
     <ClInclude Include="object\Object.h" />
@@ -69,6 +70,7 @@
     <ClCompile Include="entory\entory.cpp" />
     <ClCompile Include="object\Camera.cpp" />
     <ClCompile Include="object\Game_Object.cpp" />
+    <ClCompile Include="object\Game_Object_Manager.cpp" />
     <ClCompile Include="object\Quad.cpp" />
     <ClCompile Include="object\Triangle.cpp" />
     <ClCompile Include="object\Object.cpp" />

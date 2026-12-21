@@ -1,19 +1,23 @@
 #pragma once
-#include"Object.h"
+#include"Game_Object.h"
 
 
+namespace game {
+	class Triangle : public Game_Object
+	{
+	public:
+		Triangle() = default;
+		virtual ~Triangle() = default;
 
-class Triangle : public Object
-{
-public:
-	Triangle() = default;
-    ~Triangle() = default;
+	public:
 
-public:
+		virtual void Initialize() noexcept override;
 
-	void Update() noexcept override;
 
-private:
-	// 敵の移動速度
-	float move_ = {};
-};
+		virtual void Update() noexcept override;
+
+
+		virtual void OnHit() noexcept override;
+
+	};
+}

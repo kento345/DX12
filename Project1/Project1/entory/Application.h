@@ -8,7 +8,6 @@
 #include"../directx/Command_Allocator.h"
 #include"../directx/Command_Queue.h"
 #include"../directx/Command_List.h"
-#include"../directx/Descriptor_Heap.h"
 #include"../directx/Fence.h"
 #include"../directx/Swap_Chain.h"
 #include"../directx/Render_Target.h"
@@ -24,6 +23,8 @@
 #include"../object/Camera.h"
 #include"../object/Triangle.h"
 #include"../object/Quad.h"
+
+#include"../object/Game_Object_Manager.h"
 
 
 namespace {
@@ -48,7 +49,6 @@ private:
 	DXGI dxgiInstance_{};
 	Command_Queue commandQueueInstance_{};
 	Swap_Chain swapChainInstance_{};
-	Descriptor_Heap descriptorHeapInstance_{};
 	Render_Target renderTargetInstance_{};
 	Command_Allocator commandAllocatorInstance_[2]{};
 	Command_List commandListInstance_{};
@@ -60,20 +60,9 @@ private:
 	Root_Signature rootSignatureInstance_{};
 	Shader shaderInstance_{};
 	Pipline_State_Object piplineStateObjectInstance_{};
-	Descriptor_Heap constantBufferDescriptorHeapInstance_{};
-	
-	Triangle_Polygon trianglePolygonInstance_{};
-	Triangle triangleObjectInstance_{};
-	ConstantBuffer triangleConstantBufferInstance_{};
 
-	Quad_Polygon quadPolygonInstance_{};
-	Quad quadObjectInstance_{};
-	ConstantBuffer quadConstantBufferInstance_{};
+	std::unique_ptr<game::Camera> camera_{};
 
-	Camera cameraInstance_{};
-	ConstantBuffer cameraConstantBufferInstance_{};
-
-	Descriptor_Heap depthBufferDescriptorHeapInstance_{};
 	DepthBuffer depthBufferInstance_{};
 };
 
