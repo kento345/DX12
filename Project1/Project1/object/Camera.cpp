@@ -18,6 +18,8 @@ struct ConstantBufferData
 namespace game {
 	void Camera::Initialize(const Window& window) noexcept
 	{
+		createDrawBuffer();
+
 		position_ = DirectX::XMFLOAT3{ 0.0f, 1.5f, destTargetToView }; // カメラの初期位置
 		target_ = DirectX::XMFLOAT3{ 0.0f, 0.0f, 10.0f }; // 注視点の初期位置
 		up_ = DirectX::XMFLOAT3{ 0.0f, 1.0f, 0.0f }; // 上方向の初期値
@@ -43,15 +45,13 @@ namespace game {
 		view_ = DirectX::XMMatrixLookAtLH(DirectX::XMLoadFloat3(&position_), DirectX::XMLoadFloat3(&target_), DirectX::XMLoadFloat3(&up_)); // ビュー行列の更新
 	}
 
-	void game::Camera::createDrawBuffer() noexcept
-	{
+	void Camera::createDrawBuffer() noexcept {
 		if (!constantBuffer_.create(sizeof(ConstantBufferData))) {
-			assert(false && "カメラ用コンスタントバッファの作成に失敗");
+			assert(false && "カメラ用コンスタントバッファの作成に失敗しました");
 		}
 	}
 
-	void game::Camera::updateDrawBuffer() noexcept
-	{
+	void Camera::updateDrawBuffer() noexcept {
 		Object::updateConstantBuffer(ConstantBufferData{ DirectX::XMMatrixTranspose(view_), DirectX::XMMatrixTranspose(projection_) });
 	}
 
@@ -64,5 +64,4 @@ namespace game {
 	{
 		return projection_;
 	}
-
 }

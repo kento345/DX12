@@ -20,6 +20,7 @@
 #include"../draw_resource/Triangle_Polygon.h"
 #include"../draw_resource/Quad_Polygon.h"
 
+#include"../object/Object.h"
 #include"../object/Camera.h"
 #include"../object/Triangle.h"
 #include"../object/Quad.h"

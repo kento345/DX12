@@ -2,6 +2,7 @@
 
 #include"Device.h"
 #include"../window/Window.h"
+#include"../directx/Descriptor_Heap.h"
 
 class DepthBuffer final
 {

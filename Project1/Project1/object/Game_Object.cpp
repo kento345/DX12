@@ -14,6 +14,10 @@ namespace game {
 		createDrawBuffer();
 	}
 
+	void Game_Object::Update() noexcept
+	{
+	}
+
 	void Game_Object::setDrawCommand(const Command_List& commandList, UINT slot)noexcept {
 		Object::setDrawCommand(commandList, slot);
 		ShapeContainer::Instance().draw(commandList,shapeId_);
@@ -47,7 +51,7 @@ namespace game {
 		DirectX::XMMATRIX translation = DirectX::XMMatrixTranslation(pos.x, pos.y, pos.z);
 		world_ = matScale * rotation * translation;
 
-		color = color_;
+		color_ = color;
 
 		shapeId_ = shapeId;
 

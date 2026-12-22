@@ -2,6 +2,8 @@
 
 #include"Game_Object.h"
 #include<functional>
+#include <memory>
+
 
 namespace game {
 	class Game_Object_Manager final
@@ -31,17 +33,18 @@ namespace game {
 
 	public:
 
-		template<typename T,typename... Args>
-		[[nodiscard]] UINT64 createObject(Args&&... args)noexcept {
-			static_assert(std::is_base_of<Game_Object, T>::value, "GameObjectではないものを作ろうとしています");
+		template <typename T, typename... Args>
+		[[nodiscard]] UINT64 createObject(Args&&... args) noexcept {
+			static_assert(std::is_base_of<Game_Object, T>::value, "GameObject ではない物を作ろうとしています");
 			const auto handle = ++counter_;
 
+			
 			auto func = [... a = std::forward<Args>(args)]() mutable {
-				
+
 				auto p = std::make_unique<T>(std::move(a)...);
 				p->setTypeId(id::get<T>());
 				return p;
-		    };
+			};
 
 			registerCreation(std::move(func), handle);
 

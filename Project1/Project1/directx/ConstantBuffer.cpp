@@ -52,10 +52,10 @@ bool ConstantBuffer::create(UINT bufferSize) noexcept
 	cbvDesc.BufferLocation = constantBuffer_->GetGPUVirtualAddress();
 	cbvDesc.SizeInBytes = size;
 
-	UINT cbvDescriptorSize = Device::Instance().get()->GetDescriptorHandleIncrementSize(descriptorHeap.getType());
+	UINT cbvDescriptorSize = Device::Instance().get()->GetDescriptorHandleIncrementSize(heapType_);
 
 	// ディスクリプタヒープの開始ハンドルを取得
-	D3D12_CPU_DESCRIPTOR_HANDLE cpuHandle = descriptorHeap.get()->GetCPUDescriptorHandleForHeapStart();
+	D3D12_CPU_DESCRIPTOR_HANDLE cpuHandle = heap->GetCPUDescriptorHandleForHeapStart();
 	// 指定されたインデックス分ハンドルを進める
 	cpuHandle.ptr += descriptorIndex_ * cbvDescriptorSize;
 
@@ -63,7 +63,7 @@ bool ConstantBuffer::create(UINT bufferSize) noexcept
 	Device::Instance().get()->CreateConstantBufferView(&cbvDesc, cpuHandle);
 
 	// GPU 用ディスクリプタハンドルを保存
-	gpuHandle_ = descriptorHeap.get()->GetGPUDescriptorHandleForHeapStart();
+	gpuHandle_ = heap->GetGPUDescriptorHandleForHeapStart();
 	// 指定されたインデックス分ハンドルを進める
 	gpuHandle_.ptr += descriptorIndex_ * cbvDescriptorSize;
 

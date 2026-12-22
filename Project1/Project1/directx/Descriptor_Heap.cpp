@@ -1,12 +1,14 @@
 #include "Descriptor_Heap.h"
-#include<cassert>
+#include "Device.h"
+#include <cassert>
+#include<wrl/client.h>
 
 
-class DescriptorHeap {
+class Descriptor_Heap {
 public:
-    DescriptorHeap() = default;
+    Descriptor_Heap() = default;
     
-    ~DescriptorHeap() = default;
+    ~Descriptor_Heap() = default;
 
 public:
 
@@ -23,6 +25,11 @@ public:
         if (FAILED(hr)) {
             assert(false && "ディスクリプタヒープの作成に失敗 ");
             return false;
+        }
+
+        maxDescriptorCount_ = numDescriptors;
+        for (UINT i = 0;i < maxDescriptorCount_;i++) {
+            freeIndeces_.push_back(i);
         }
 
         return true;
@@ -89,7 +96,7 @@ bool DescriptorHeapContainer::create(D3D12_DESCRIPTOR_HEAP_TYPE type, UINT numDe
         return false;
     }
 
-    auto p = std::make_unique<DescriptorHeap>();
+    auto p = std::make_unique<Descriptor_Heap>();
     if (p->create(type, numDescriptors, shaderVisible)) {
         map_.emplace(type, std::move(p));
     }

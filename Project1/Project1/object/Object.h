@@ -16,10 +16,10 @@ namespace game {
 
 	public:
 
-		virtual void Initialize() noexcept = 0;
+		virtual void Initialize() noexcept {}
 
 		// オブジェクトの更新処理
-		virtual void Update() noexcept = 0;
+		virtual void Update() noexcept {}
 
 		virtual void setDrawCommand(const Command_List& commandList, UINT slot)noexcept;
 
@@ -28,6 +28,7 @@ namespace game {
 
 		virtual void updateDrawBuffer()noexcept = 0;
 
+	public:
 		[[nodiscard]] UINT64 typeId()const noexcept {
 			return typeId_;
 		}
@@ -41,7 +42,7 @@ namespace game {
 		void updateConstantBuffer(const T& data)noexcept {
 			std::byte* dst{};
 			constantBuffer_.constantBuffer()->Map(0, nullptr, reinterpret_cast<void**>(&dst));
-			memcpy_s(dst, sizeof(T), &dst, sizeof(T));
+			memcpy_s(dst, sizeof(T), &data, sizeof(T));
 			constantBuffer_.constantBuffer()->Unmap(0, nullptr);
 		};
 

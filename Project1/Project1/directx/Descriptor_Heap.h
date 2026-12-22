@@ -1,11 +1,13 @@
 #pragma once
-#include"Device.h"
 
-#include<optional>
-#include<unordered_map>
-#include<memory>
+#include <d3d12.h>
+#include <unordered_map>
+#include <optional>
+#include <vector>
+#include <memory>
 
-class DescriptorHeap;
+
+class Descriptor_Heap;
 
 class DescriptorHeapContainer final
 {
@@ -29,9 +31,9 @@ public:
 
 
 private:
-	DescriptorHeapContainer() = default;
+	DescriptorHeapContainer();
 
-	~DescriptorHeapContainer() = default;
+	~DescriptorHeapContainer();
 
 	DescriptorHeapContainer(const DescriptorHeapContainer& r) = delete;
 	DescriptorHeapContainer& operator=(const DescriptorHeapContainer& r) = delete;
@@ -39,6 +41,6 @@ private:
 	DescriptorHeapContainer& operator=(DescriptorHeapContainer&& r) = delete;
 
 private:
-	std::unordered_map<UINT, std::unique_ptr<DescriptorHeap>> map_{};
+	std::unordered_map<UINT, std::unique_ptr<Descriptor_Heap>> map_{};
 };
 

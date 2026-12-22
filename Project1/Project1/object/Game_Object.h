@@ -27,7 +27,7 @@ namespace game {
 
 		virtual void OnHit()noexcept {};
 
-		[[nodiscard]] virtual UINT64 hittargetTypeId()noexcept { return {} };
+		[[nodiscard]] virtual UINT64 hittargetTypeId()noexcept { return {}; };
 
 	public:
 
@@ -52,5 +52,3 @@ namespace game {
 		UINT64 radius_{};
 	};
 }
-
-

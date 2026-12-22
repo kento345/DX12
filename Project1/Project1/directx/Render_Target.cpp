@@ -28,7 +28,7 @@ bool Render_Target::createBackBuffer(const Swap_Chain & swapChain) noexcept
 		}
 
 		Device::Instance().get()->CreateRenderTargetView(renderTargets_[i].Get(), nullptr, handle);
-		handle.ptr += Device::Instance().get()->GetDescriptorHandleIncrementSize(heapType);
+		handle.ptr += Device::Instance().get()->GetDescriptorHandleIncrementSize(heapType_);
 	}
 
 	return true;
@@ -43,7 +43,7 @@ D3D12_CPU_DESCRIPTOR_HANDLE Render_Target::getCpuDescriptorHandle(UINT index) co
 
 	auto handle = heap->GetCPUDescriptorHandleForHeapStart();
 	
-	handle.ptr += index * Device::Instance().get()->GetDescriptorHandleIncrementSize(heapType);
+	handle.ptr += index * Device::Instance().get()->GetDescriptorHandleIncrementSize(heapType_);
 	return handle;
 }
 

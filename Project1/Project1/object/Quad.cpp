@@ -37,8 +37,5 @@ namespace game {
         DirectX::XMVECTOR temp = DirectX::XMVectorSet(pos.x, pos.y, pos.z, 0.0f);
         world_.r[3] = DirectX::XMVectorAdd(world_.r[3], temp);
         
-        if (Input::Instance().getTrigger('B')) {
-            // 弾の生成
-        }
 	}
 }
