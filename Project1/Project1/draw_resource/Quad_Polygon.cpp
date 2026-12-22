@@ -13,4 +13,7 @@ Quad_Polygon::Quad_Polygon()
         0, 1, 2,
         2, 1, 3
     }; 
+    polygonData_.topology_ = {
+        D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP
+    };
 }

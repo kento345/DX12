@@ -27,5 +27,5 @@ public:
 	/// サイズ取得
 	/// </summary>
 	/// <returns>{width, height}</returns>
-	[[nodiscard]] virtual std::pair<int, int> Size()const noexcept;
+	[[nodiscard]] virtual std::pair<float, float> Size()const noexcept;
 };

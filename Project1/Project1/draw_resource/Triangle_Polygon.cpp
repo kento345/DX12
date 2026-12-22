@@ -12,4 +12,7 @@ Triangle_Polygon::Triangle_Polygon()
 	polygonData_.indices_ = { 
 	     0, 1, 2
 	}; 
+	polygonData_.topology_ = {
+		D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST
+	};
 }

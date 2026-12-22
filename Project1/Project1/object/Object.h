@@ -38,8 +38,8 @@ namespace game {
 		}
 
 	protected:
-		template<class T>
-		void updateConstantBuffer(const T& data)noexcept {
+		template <class T>
+		void updateConstantBuffer(const T& data) noexcept {
 			std::byte* dst{};
 			constantBuffer_.constantBuffer()->Map(0, nullptr, reinterpret_cast<void**>(&dst));
 			memcpy_s(dst, sizeof(T), &data, sizeof(T));

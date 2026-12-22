@@ -17,6 +17,7 @@ namespace {
 	{
 		std::vector<Vertex> vertices_ = {};
 		std::vector<uint16_t> indices_ = {};
+		D3D_PRIMITIVE_TOPOLOGY topology_{};
 	};
 }
 
@@ -47,7 +48,7 @@ public:
 	[[nodiscard]] virtual void draw(const Command_List& command_list) noexcept {
 		command_list.get()->IASetVertexBuffers(0, 1, &vertexBufferView_);
 		command_list.get()->IASetIndexBuffer(&indexBufferView_);
-		command_list.get()->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		command_list.get()->IASetPrimitiveTopology(polygonData_.topology_);
 		command_list.get()->DrawIndexedInstanced(static_cast<UINT>(polygonData_.indices_.size()), 1, 0, 0, 0);
 	}
 

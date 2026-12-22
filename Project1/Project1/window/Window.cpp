@@ -23,7 +23,7 @@ namespace {
 }
 
 
-HRESULT Window::create(HINSTANCE hInstance, std::string_view name, int width, int height) noexcept
+HRESULT Window::create(HINSTANCE hInstance, std::string_view name, float width, float height) noexcept
 {
 
 	WNDCLASS wc{};
@@ -82,7 +82,7 @@ HWND Window::handle() const noexcept
 	return handle_;
 }
 
-std::pair<int, int> Window::Size() const noexcept
+std::pair<float, float> Window::Size() const noexcept
 {
 	return { width_,height_ };
 }
