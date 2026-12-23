@@ -6,9 +6,10 @@
 class Window 	
 {
 public:
+
 	Window() = default;
-	
-    virtual ~Window() = default;
+
+	virtual ~Window() = default;
 
 public:
 
@@ -32,7 +33,7 @@ public:
 	/// <returns>{width, height}</returns>
 	[[nodiscard]] virtual std::pair<float,float> Size()const noexcept;
 
-private	:
+protected:
 	HWND handle_{};
 	float height_ {};
 	float width_  {};

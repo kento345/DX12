@@ -6,9 +6,9 @@ namespace {
 }
 
 
-bool DepthBuffer::create(const Window& window) noexcept
+bool DepthBuffer::create(const std::unique_ptr<Window>& window) noexcept
 {
-	const auto [w, h] = window.Size();
+	const auto [w, h] = window->Size();
 
 	D3D12_HEAP_PROPERTIES heapProps{};
 	heapProps.Type = D3D12_HEAP_TYPE_DEFAULT;

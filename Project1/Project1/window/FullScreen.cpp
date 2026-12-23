@@ -67,7 +67,7 @@ HWND FullScreen::handle() const noexcept
 	return Window::handle();
 }
 
-std::pair<int, int> FullScreen::Size() const noexcept
+std::pair<float, float> FullScreen::Size() const noexcept
 {
 	return Window::Size();
 }

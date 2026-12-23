@@ -59,6 +59,9 @@ HRESULT Window::create(HINSTANCE hInstance, std::string_view name, float width, 
 bool Window::massageloop() noexcept
 {
 	MSG msg{};
+
+	Input::Instance().updatePrevKeyState();
+
 	while (PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE))
 	{
 		if (msg.message == WM_QUIT)

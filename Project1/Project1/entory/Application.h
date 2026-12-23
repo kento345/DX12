@@ -22,8 +22,8 @@
 
 #include"../object/Object.h"
 #include"../object/Camera.h"
-#include"../object/Triangle.h"
-#include"../object/Quad.h"
+#include"../object/Enemy.h"
+#include"../object/Player.h"
 
 #include"../object/Game_Object_Manager.h"
 
@@ -46,7 +46,7 @@ public:
 
 
 private:
-	Window windowInstance_{};
+	std::unique_ptr<Window> windowInstance_{};
 	DXGI dxgiInstance_{};
 	Command_Queue commandQueueInstance_{};
 	Swap_Chain swapChainInstance_{};

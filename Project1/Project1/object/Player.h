@@ -2,12 +2,12 @@
 #include"Game_Object.h"
 
 namespace game {
-	class Quad : public Game_Object
+	class Player : public Game_Object
 	{
 	public:
-		Quad() = default;
+		Player() = default;
 
-		virtual ~Quad() = default;
+		virtual ~Player() = default;
 
 	public:
 

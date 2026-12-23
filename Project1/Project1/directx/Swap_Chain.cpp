@@ -3,9 +3,9 @@
 
 
 
-bool Swap_Chain::create(const DXGI& dxgi, const Window& window, const Command_Queue& commandQueue) noexcept
+bool Swap_Chain::create(const DXGI& dxgi, const std::unique_ptr<Window>& window, const Command_Queue& commandQueue) noexcept
 {
-	const auto [w, h] = window.Size();
+	const auto [w, h] = window->Size();
 
 	swapChainDesc_ = {};
 	swapChainDesc_.BufferCount = 2;
@@ -18,7 +18,7 @@ bool Swap_Chain::create(const DXGI& dxgi, const Window& window, const Command_Qu
 
 	IDXGISwapChain1* tempSwapChin{};
 	{
-		const auto hr = dxgi.GetFactory()->CreateSwapChainForHwnd(commandQueue.get(), window.handle(), &swapChainDesc_, nullptr, nullptr, &tempSwapChin);
+		const auto hr = dxgi.GetFactory()->CreateSwapChainForHwnd(commandQueue.get(), window->handle(), &swapChainDesc_, nullptr, nullptr, &tempSwapChin);
 		if (FAILED(hr)) {
 			assert(false && "スワップチェインの作成に失敗 ");
 			return false;

@@ -1,13 +1,14 @@
-#include "Quad.h"
+#include "Player.h"
 #include"../window/Input.h"
 #include"../draw_resource/ShapeContainer.h"
 #include"../draw_resource/Quad_Polygon.h"
+#include"Bullet.h"
 
 #include"Game_Object_Manager.h"
 
 
 namespace game {
-	void Quad::Initialize() noexcept
+	void Player::Initialize() noexcept
 	{
 		Game_Object::Initialize();
 
@@ -15,7 +16,7 @@ namespace game {
 		set({ -.2f, 0.0f, 0.1f }, { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f }, { .0f, 1, .0f, 1 }, quadId);
 	}
 
-	void Quad::Update() noexcept
+	void Player::Update() noexcept
 	{
         Game_Object::Update();
 
@@ -37,5 +38,10 @@ namespace game {
         DirectX::XMVECTOR temp = DirectX::XMVectorSet(pos.x, pos.y, pos.z, 0.0f);
         world_.r[3] = DirectX::XMVectorAdd(world_.r[3], temp);
         
+
+        if (Input::Instance().getTrigger('B')) {
+            game::Game_Object_Manager::Instance().createObject<Bullet>(handle());
+        }
+
 	}
 }

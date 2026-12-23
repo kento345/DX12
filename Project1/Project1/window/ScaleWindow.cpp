@@ -21,7 +21,7 @@ namespace {
 
 
 
-HRESULT ScaleWindow::create(HINSTANCE hInstance, std::string_view name, int width, int height) noexcept
+HRESULT ScaleWindow::create(HINSTANCE hInstance, std::string_view name, float width, float height) noexcept
 {
 
 	WNDCLASS wc{};
@@ -64,7 +64,7 @@ HWND ScaleWindow::handle() const noexcept
 	return Window::handle();
 }
 
-std::pair<int, int> ScaleWindow::Size() const noexcept
+std::pair<float, float> ScaleWindow::Size() const noexcept
 {
 	return Window::Size();
 }

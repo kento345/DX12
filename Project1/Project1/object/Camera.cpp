@@ -16,7 +16,7 @@ struct ConstantBufferData
 
 
 namespace game {
-	void Camera::Initialize(const Window& window) noexcept
+	void Camera::Initialize(const std::unique_ptr<Window>& window) noexcept
 	{
 		createDrawBuffer();
 
@@ -24,7 +24,7 @@ namespace game {
 		target_ = DirectX::XMFLOAT3{ 0.0f, 0.0f, 10.0f }; // 注視点の初期位置
 		up_ = DirectX::XMFLOAT3{ 0.0f, 1.0f, 0.0f }; // 上方向の初期値
 
-		projection_ = DirectX::XMMatrixPerspectiveFovLH(DirectX::XM_PIDIV4, window.Size().first / window.Size().second, 0.1f, 100.0f); // 射影行列の初期化
+		projection_ = DirectX::XMMatrixPerspectiveFovLH(DirectX::XM_PIDIV4, window->Size().first / window->Size().second, 0.1f, 100.0f); // 射影行列の初期化
 	}
 
 	void Camera::Update() noexcept

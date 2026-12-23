@@ -1,5 +1,6 @@
 #include "Application.h"
 
+#include"../window/Window.h"
 #include"../window/ScaleWindow.h"
 #include"../window/FullScreen.h"
 #include"../window/Input.h"
@@ -12,7 +13,7 @@ namespace {
 
 bool Application::initialize(HINSTANCE instance) noexcept
 {
-/*	if (windowScale) {
+	if (windowScale) {
 		auto win = std::make_unique<ScaleWindow>();
 		if (S_OK != win->create(instance, APP_NAME, 1280, 720)) {
 			assert(false && "Windowの作成に失敗");
@@ -28,11 +29,11 @@ bool Application::initialize(HINSTANCE instance) noexcept
 			return false;
 		}
 		windowInstance_ = std::move(win);
-	}*/
-	if (S_OK != windowInstance_.create(instance, APP_NAME, 1280, 720)) {
+	}
+/*	if (S_OK != windowInstance_.create(instance, APP_NAME, 1280, 720)) {
 		assert(false && "Windowの作成に失敗");
 		return false;
-	}
+	}*/
 
 	if (!dxgiInstance_.setDisplayAdapter()) {
 		assert(false && "DXGIの作成に失敗");
@@ -102,8 +103,8 @@ bool Application::initialize(HINSTANCE instance) noexcept
 	camera_ = std::make_unique<game::Camera>();
 	camera_->Initialize(windowInstance_);
 
-	game::Game_Object_Manager::Instance().createObject<game::Quad>();
-	game::Game_Object_Manager::Instance().createObject<game::Triangle>();
+	game::Game_Object_Manager::Instance().createObject<game::Player>();
+	game::Game_Object_Manager::Instance().createObject<game::Enemy>();
 
 	return true;
 }
@@ -122,7 +123,7 @@ D3D12_RESOURCE_BARRIER resourceBarrier(ID3D12Resource* resource, D3D12_RESOURCE_
 
 void Application::loop() noexcept
 {
-	while (windowInstance_.massageloop())
+	while (windowInstance_->massageloop())
 	{
 		camera_->Update();
 		game::Game_Object_Manager::Instance().Update();
@@ -154,7 +155,7 @@ void Application::loop() noexcept
 		commandListInstance_.get()->ClearDepthStencilView(depthHandle,D3D12_CLEAR_FLAG_DEPTH,1.0f,0,0,nullptr);
 		commandListInstance_.get()->SetGraphicsRootSignature(rootSignatureInstance_.get());
 
-		const auto [w, h] = windowInstance_.Size();
+		const auto [w, h] = windowInstance_->Size();
 		
 		//ビューポート(描画位置とサイズの変更)
 		D3D12_VIEWPORT viewport{};

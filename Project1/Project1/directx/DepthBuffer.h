@@ -11,7 +11,7 @@ public:
 	
 	~DepthBuffer() = default;
 
-	[[nodiscard]] bool create(const Window& window)noexcept;
+	[[nodiscard]] bool create(const std::unique_ptr<Window>& window)noexcept;
 
 	[[nodiscard]] ID3D12Resource* depthBuffer()const noexcept;
 

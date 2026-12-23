@@ -38,14 +38,17 @@
     <ClInclude Include="draw_resource\TemplatePolygon.h" />
     <ClInclude Include="draw_resource\Triangle_Polygon.h" />
     <ClInclude Include="entory\Application.h" />
+    <ClInclude Include="object\Bullet.h" />
     <ClInclude Include="object\Camera.h" />
     <ClInclude Include="object\Game_Object.h" />
     <ClInclude Include="object\Game_Object_Manager.h" />
-    <ClInclude Include="object\Quad.h" />
-    <ClInclude Include="object\Triangle.h" />
+    <ClInclude Include="object\Player.h" />
+    <ClInclude Include="object\Enemy.h" />
     <ClInclude Include="object\Object.h" />
     <ClInclude Include="util.h" />
+    <ClInclude Include="window\FullScreen.h" />
     <ClInclude Include="window\Input.h" />
+    <ClInclude Include="window\ScaleWindow.h" />
     <ClInclude Include="window\Window.h" />
   </ItemGroup>
   <ItemGroup>
@@ -68,13 +71,16 @@
     <ClCompile Include="draw_resource\Triangle_Polygon.cpp" />
     <ClCompile Include="entory\Application.cpp" />
     <ClCompile Include="entory\entory.cpp" />
+    <ClCompile Include="object\Bullet.cpp" />
     <ClCompile Include="object\Camera.cpp" />
     <ClCompile Include="object\Game_Object.cpp" />
     <ClCompile Include="object\Game_Object_Manager.cpp" />
-    <ClCompile Include="object\Quad.cpp" />
-    <ClCompile Include="object\Triangle.cpp" />
+    <ClCompile Include="object\Player.cpp" />
+    <ClCompile Include="object\Enemy.cpp" />
     <ClCompile Include="object\Object.cpp" />
+    <ClCompile Include="window\FullScreen.cpp" />
     <ClCompile Include="window\Input.cpp" />
+    <ClCompile Include="window\ScaleWindow.cpp" />
     <ClCompile Include="window\Window.cpp" />
   </ItemGroup>
   <ItemGroup>

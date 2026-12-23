@@ -3,11 +3,11 @@
 
 
 namespace game {
-	class Triangle : public Game_Object
+	class Enemy : public Game_Object
 	{
 	public:
-		Triangle() = default;
-		virtual ~Triangle() = default;
+		Enemy() = default;
+		virtual ~Enemy() = default;
 
 	public:
 

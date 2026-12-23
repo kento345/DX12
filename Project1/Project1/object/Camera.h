@@ -14,7 +14,7 @@ namespace game {
 
 	public:
 		// カメラの初期化
-		void Initialize(const Window& window) noexcept;
+		void Initialize(const std::unique_ptr<Window>& window) noexcept;
 
 		// カメラの更新
 		void Update() noexcept;

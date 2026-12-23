@@ -84,7 +84,7 @@
     <ClInclude Include="object\Object.h">
       <Filter>object</Filter>
     </ClInclude>
-    <ClInclude Include="object\Triangle.h">
+    <ClInclude Include="object\Enemy.h">
       <Filter>object</Filter>
     </ClInclude>
     <ClInclude Include="object\Camera.h">
@@ -96,7 +96,7 @@
     <ClInclude Include="draw_resource\Quad_Polygon.h">
       <Filter>draw_resource</Filter>
     </ClInclude>
-    <ClInclude Include="object\Quad.h">
+    <ClInclude Include="object\Player.h">
       <Filter>object</Filter>
     </ClInclude>
     <ClInclude Include="window\Input.h">
@@ -115,6 +115,15 @@
       <Filter>draw_resource</Filter>
     </ClInclude>
     <ClInclude Include="object\Game_Object_Manager.h">
+      <Filter>object</Filter>
+    </ClInclude>
+    <ClInclude Include="window\FullScreen.h">
+      <Filter>window</Filter>
+    </ClInclude>
+    <ClInclude Include="window\ScaleWindow.h">
+      <Filter>window</Filter>
+    </ClInclude>
+    <ClInclude Include="object\Bullet.h">
       <Filter>object</Filter>
     </ClInclude>
   </ItemGroup>
@@ -170,7 +179,7 @@
     <ClCompile Include="object\Object.cpp">
       <Filter>object</Filter>
     </ClCompile>
-    <ClCompile Include="object\Triangle.cpp">
+    <ClCompile Include="object\Enemy.cpp">
       <Filter>object</Filter>
     </ClCompile>
     <ClCompile Include="object\Camera.cpp">
@@ -182,7 +191,7 @@
     <ClCompile Include="draw_resource\Quad_Polygon.cpp">
       <Filter>draw_resource</Filter>
     </ClCompile>
-    <ClCompile Include="object\Quad.cpp">
+    <ClCompile Include="object\Player.cpp">
       <Filter>object</Filter>
     </ClCompile>
     <ClCompile Include="window\Input.cpp">
@@ -198,6 +207,15 @@
       <Filter>draw_resource</Filter>
     </ClCompile>
     <ClCompile Include="object\Game_Object_Manager.cpp">
+      <Filter>object</Filter>
+    </ClCompile>
+    <ClCompile Include="window\FullScreen.cpp">
+      <Filter>window</Filter>
+    </ClCompile>
+    <ClCompile Include="window\ScaleWindow.cpp">
+      <Filter>window</Filter>
+    </ClCompile>
+    <ClCompile Include="object\Bullet.cpp">
       <Filter>object</Filter>
     </ClCompile>
   </ItemGroup>

@@ -6,7 +6,7 @@ namespace game {
 	{
 	public:
 		Game_Object() = default;
-		Game_Object(UINT64 parent);
+		Game_Object(UINT64 parent) : parent_(parent) {};
 
 		virtual ~Game_Object() = default;
 

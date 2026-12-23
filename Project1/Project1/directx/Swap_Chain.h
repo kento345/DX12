@@ -16,7 +16,7 @@ public:
 
 public:
 
-	[[nodiscard]] bool create(const DXGI& dxgi, const Window& window, const Command_Queue& commandQueue)noexcept;
+	[[nodiscard]] bool create(const DXGI& dxgi, const std::unique_ptr<Window>& window, const Command_Queue& commandQueue)noexcept;
 
 	[[nodiscard]] IDXGISwapChain3* get()const noexcept;
 
